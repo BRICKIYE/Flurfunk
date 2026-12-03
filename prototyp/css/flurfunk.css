@@ -1,0 +1,53 @@
+/* Flurfunk – gemeinsame Styles für den Export
+   Die Gestaltung der einzelnen Screens steckt als Inline-Style im Markup;
+   hier stehen nur Farb-Variablen und der Rahmen um die Handy-Screens. */
+
+:root {
+  --ff-petrol: #022F40;
+  --ff-mint: #AAFCB8;
+  --ff-hellblau: #D6E9F6;
+  --ff-blaugrau: #EAF0F7;
+  --ff-hintergrund: #F6F8FB;
+  --ff-weiss: #FFFFFF;
+  --ff-text: #1A2233;
+  --ff-text-sekundaer: #5B6778;
+  --ff-text-flaeche: #4A5568;
+  --ff-text-auf-petrol: #C9DCE2;
+  --ff-rahmen: #DCE3EC;
+  --ff-rahmen-kraeftig: #CBD5E1;
+  --ff-trennlinie: #EEF2F6;
+  --ff-graublau: #9FB7C2;
+  --ff-gruen: #1E7B4A;
+  --ff-font: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--ff-font); -webkit-font-smoothing: antialiased; }
+
+/* Handy-Screens: 390 × 844, mittig auf neutralem Grund */
+body.ff-phone {
+  min-height: 100vh;
+  background: #E4E9EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+body.ff-phone .ff-frame {
+  width: 390px;
+  height: 844px;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(2, 47, 64, 0.18), 0 0 0 1px rgba(2, 47, 64, 0.06);
+  flex-shrink: 0;
+}
+
+/* Auf echten Handys ohne Rahmen bildschirmfüllend */
+@media (max-width: 440px) {
+  body.ff-phone { padding: 0; background: var(--ff-hintergrund); }
+  body.ff-phone .ff-frame { border-radius: 0; box-shadow: none; }
+}
+
+/* Web-Seiten (HR-Dashboard): volle Breite */
+body.ff-page .ff-frame { min-height: 100vh; }

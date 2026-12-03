@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Communities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+button{font-family:inherit;cursor:pointer}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; position: relative; overflow: hidden; padding: 36px 0 0">
+  <div style="padding: 0 24px; display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 16px; color: #5B6778">Gruppen &amp; Events im Haus</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Deine Communities</h1>
+    </div>
+    <button aria-label="Suchen" style="width: 48px; height: 48px; border-radius: 24px; border: 1px solid #022F40; background: transparent; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; gap: 14px; padding: 22px 0 0 24px; overflow: hidden">
+    <div style="width: 200px; height: 200px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; background: #D6E9F6; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: #022F40; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"></circle><path d="M8 21l3-6 3 2v4M11 15l1-5 4 3h3M12 10l-4 1-2 3"></path></svg>
+      </span>
+      <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25">Laufen</span>
+      <span style="align-self: flex-start; font-size: 13px; background: rgba(2,47,64,0.08); border-radius: 10px; padding: 6px 12px; color: #4A5568">24 Mitglieder · 2 neu</span>
+    </div>
+    <div style="width: 200px; height: 200px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; background: #EAF0F7; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: #022F40; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg>
+      </span>
+      <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25">Neu im<br>Team</span>
+      <span style="align-self: flex-start; font-size: 13px; background: rgba(2,47,64,0.08); border-radius: 10px; padding: 6px 12px; color: #4A5568">31 Mitglieder</span>
+    </div>
+    <div style="width: 200px; height: 200px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; background: #D6E9F6; padding: 18px">
+      <span style="font-size: 19px; font-weight: 600">Brettspiele</span>
+    </div>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 14px; color: #5B6778">Nächste Events</span>
+    <sc-for list="{{ events }}" as="e" hint-placeholder-count="2">
+      <div style="display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #DCE3EC; border-radius: 10px; padding: 10px 10px 10px 12px">
+        <span style="width: 54px; height: 54px; border-radius: 27px; background: #EAF0F7; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1.1">
+          <span style="font-size: 11px; color: #4A5568">{{ e.wd }}</span><span style="font-size: 18px; font-weight: 500">{{ e.day }}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+          <span style="font-size: 15px; font-weight: 500">{{ e.title }}</span>
+          <span style="font-size: 13px; color: #5B6778">{{ e.count }}</span>
+        </span>
+        <button onClick="{{ e.toggle }}" style="{{ e.btnStyle }}">{{ e.btn }}</button>
+      </div>
+    </sc-for>
+  </div>
+
+  <nav style="position: absolute; left: 20px; right: 20px; bottom: 22px; height: 64px; border-radius: 10px; background: #022F40; display: flex; justify-content: space-around; align-items: center">
+    <a href="Main.html" aria-label="Start" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+    <a href="Match.html" aria-label="Zeit-Match" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></a>
+    <a href="Zeit.html" aria-label="Verfügbarkeit" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></a>
+    <a href="Chat.html" aria-label="Nachrichten" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></a>
+    <a href="Communities.html" aria-label="Communities" style="width: 48px; height: 48px; border-radius: 24px; background: #AAFCB8; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"></path></svg></a>
+  </nav>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { joined: { 0: true } }; }
+  renderVals() {
+    const list = [
+      { wd: 'DO', day: '3', title: 'After-Work Glühwein', n: 14 },
+      { wd: 'SA', day: '5', title: 'Wochenende: Lauftreff am See', n: 6 },
+      { wd: 'DI', day: '8', title: 'Themenabend: KI im Job', n: 9 }
+    ];
+    const events = list.map((e, i) => {
+      const on = !!this.state.joined[i];
+      return { ...e,
+        count: (e.n + (on ? 1 : 0)) + ' dabei',
+        btn: on ? 'Dabei' : 'Mitmachen',
+        toggle: () => this.setState({ joined: { ...this.state.joined, [i]: !on } }),
+        btnStyle: 'height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 500; flex-shrink: 0; border: 1px solid #022F40; background: ' + (on ? '#022F40' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#022F40') };
+    });
+    return { events };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

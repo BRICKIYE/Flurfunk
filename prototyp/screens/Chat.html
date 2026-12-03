@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Chat mit Jonas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+input,button{font-family:inherit}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 32px 20px 14px; background: #FFFFFF; border-bottom: 1px solid #DCE3EC">
+    <a href="Main.html" aria-label="Zurück" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <a href="Profil.html" style="display: flex; align-items: center; gap: 10px; flex-grow: 1">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: #AAFCB8; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">JK</span>
+      <span style="display: flex; flex-direction: column"><b style="font-size: 16px; font-weight: 600">Jonas Keller</b><span style="font-size: 13px; color: #5B6778">Vertrieb</span></span>
+    </a>
+  </div>
+
+  <div style="margin: 14px 20px 0; display: flex; align-items: center; justify-content: space-between; background: #D6E9F6; border-radius: 10px; padding: 10px 14px; font-size: 14px">
+    <span><b style="font-weight: 600">Lunch</b> · Heute, 12:30–13:15</span><a href="Feedback.html" style="font-weight: 600; text-decoration: underline">Feedback geben</a>
+  </div>
+
+  <div style="flex-grow: 1; overflow: hidden; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-end">
+    <span style="align-self: center; font-size: 12px; color: #5B6778">Heute</span>
+    <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+      <div style="{{ m.wrap }}">
+        <span style="{{ m.bubble }}">{{ m.text }}</span>
+        <span style="font-size: 11px; color: #5B6778">{{ m.time }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; gap: 8px; padding: 12px 20px 28px; background: #FFFFFF; border-top: 1px solid #DCE3EC">
+    <label for="msg" style="position: absolute; left: -9999px">Nachricht</label>
+    <input id="msg" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Nachricht schreiben …" style="flex-grow: 1; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 10px; border: 1px solid #CBD5E1; background: #F6F8FB; font-size: 15px; color: #1A2233; outline: none">
+    <button onClick="{{ send }}" aria-label="Senden" style="width: 48px; height: 48px; border-radius: 10px; border: none; background: #022F40; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg>
+    </button>
+  </div>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      draft: '',
+      msgs: [
+        { me: false, text: 'Hi Lena! Freu mich auf den Lunch.', time: '09:12' },
+        { me: true, text: 'Ich mich auch! Fensterplatz wie vorgeschlagen?', time: '09:15' },
+        { me: false, text: 'Perfekt. Ich hab gesehen, du kennst dich mit Social Media aus – hätte da ein paar Fragen.', time: '09:16' },
+        { me: true, text: 'Sehr gerne, bring sie mit!', time: '09:18' }
+      ]
+    };
+  }
+  renderVals() {
+    const msgs = this.state.msgs.map((m) => ({
+      text: m.text, time: m.time,
+      wrap: 'display: flex; flex-direction: column; gap: 3px; max-width: 80%; align-self: ' + (m.me ? 'flex-end; align-items: flex-end' : 'flex-start; align-items: flex-start'),
+      bubble: 'font-size: 15px; line-height: 1.4; padding: 10px 14px; border-radius: 14px; ' + (m.me ? 'background: #022F40; color: #FFFFFF; border-bottom-right-radius: 4px' : 'background: #FFFFFF; color: #1A2233; border: 1px solid #DCE3EC; border-bottom-left-radius: 4px')
+    }));
+    return {
+      msgs,
+      draft: this.state.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = this.state.draft.trim();
+        if (!t) return;
+        this.setState({ draft: '', msgs: this.state.msgs.concat({ me: true, text: t, time: 'jetzt' }) });
+      }
+    };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

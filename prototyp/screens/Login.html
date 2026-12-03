@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Anmeldung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+input{font-family:inherit}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 26px">
+  <img src="../assets/logo-petrol.png" alt="flurfunk" style="width: 130px; height: auto">
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Willkommen bei Flurfunk</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #5B6778">Melde dich mit deinem Firmenkonto an – dein Unternehmen hat dich freigeschaltet.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <label for="mail" style="font-size: 14px; color: #5B6778">Firmen-E-Mail</label>
+    <input id="mail" type="email" placeholder="vorname.nachname@firma.de" style="height: 56px; box-sizing: border-box; padding: 0 22px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; font-size: 16px; color: #1A2233">
+    <a href="Steckbrief1.html" style="height: 56px; border-radius: 10px; background: #022F40; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 22px">Weiter
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: #AAFCB8; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+      </span>
+    </a>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5B6778">
+    <span style="flex-grow: 1; height: 1px; background: #DCE3EC"></span>oder<span style="flex-grow: 1; height: 1px; background: #DCE3EC"></span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <a href="Steckbrief1.html" style="height: 56px; border-radius: 10px; background: #D6E9F6; font-weight: 500; font-size: 15px; display: flex; align-items: center; justify-content: center">Microsoft</a>
+    <a href="Steckbrief1.html" style="height: 56px; border-radius: 10px; background: #EAF0F7; font-weight: 500; font-size: 15px; display: flex; align-items: center; justify-content: center">Google</a>
+  </div>
+
+  <p style="margin: auto 0 0; font-size: 13px; line-height: 1.45; color: #5B6778; text-align: center">Noch kein Zugang? Frag deine Personalabteilung.<br>Für Mitarbeitende ist Flurfunk kostenlos.</p>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

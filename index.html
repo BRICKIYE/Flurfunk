@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flurfunk Studie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* ===== HIER EINTRAGEN: URL eurer Google-Apps-Script-Web-App ===== */
+  const ENDPOINT = ""; // z. B. "https://script.google.com/macros/s/AKfy.../exec"
+</script>
+<style>
+:root{
+  --navy:#022F40; --navy2:#0B3D50; --mint:#AAFCB8; --mint-d:#7FE596;
+  --bg:#F6F8FB; --white:#FFFFFF; --blue:#D6E9F6; --blue2:#EAF0F7;
+  --ink:#1A2233; --muted:#5B6778; --line:#DCE3EC; --green:#1E7B4A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:480px;margin:0 auto;padding:24px 22px 150px}
+.step{display:none;animation:in .25s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.backbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--navy);background:none;display:grid;place-items:center}
+.segs{flex:1;display:flex;gap:5px}
+.segs i{flex:1;height:4px;border-radius:9px;background:var(--line)}
+.segs i.on{background:var(--navy)}
+.stepno{font-size:14px;color:var(--muted);font-weight:500;white-space:nowrap}
+
+.over{color:var(--muted);font-size:16px;margin-bottom:2px}
+h1{font-size:29px;font-weight:800;letter-spacing:-.6px;line-height:1.12;margin-bottom:16px}
+h3{font-size:16.5px;font-weight:600;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h3 small,.sub{font-size:13px;font-weight:400;color:var(--muted)}
+p.lead{color:var(--muted);margin:-6px 0 18px}
+
+/* Intro */
+.intro{position:fixed;inset:0;background:var(--navy);color:#fff;overflow:auto;z-index:20}
+.intro .wrap{max-width:480px;margin:0 auto;padding:40px 26px 40px;min-height:100%;display:flex;flex-direction:column}
+.intro .logo{height:34px;width:auto;align-self:flex-start}
+.intro h1{font-size:34px;color:#fff;margin:22px 0 14px}
+.intro h1 em{font-style:normal;color:var(--mint)}
+.intro p{color:#C9DCE2;margin-bottom:20px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#C9DCE2;background:var(--navy2);border-radius:14px;padding:14px;margin-bottom:18px}
+.consent input{width:22px;height:22px;flex:none;accent-color:var(--mint);margin-top:1px}
+.rolelbl{font-weight:600;margin-bottom:10px}
+.startbtn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--mint);color:var(--navy);border:0;border-radius:14px;padding:12px 12px 12px 20px;font-weight:700;font-size:16.5px;margin-bottom:10px;text-align:left}
+.startbtn.alt{background:transparent;color:#fff;border:1.5px solid #4E7484}
+.startbtn span{flex:none;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--mint);display:grid;place-items:center;margin-left:10px}
+.startbtn.alt span{background:var(--navy2)}
+.startbtn small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.intro .err{color:var(--mint)}
+
+/* Cards & fields */
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.cardhead{background:var(--blue2);padding:12px 16px;font-size:14px;font-weight:600}
+.row{padding:12px 16px;border-top:1px solid var(--blue2)}
+.cardhead + .row{border-top:0}
+.row label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:-1px;border-color:transparent}
+textarea{resize:vertical;min-height:80px}
+
+.vis{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.tog{display:inline-flex;background:var(--blue2);border-radius:10px;padding:3px}
+.tog button{border:0;background:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;color:var(--muted)}
+.tog button.sel{background:var(--navy);color:#fff}
+.vis .what{font-size:12.5px;color:var(--muted);flex:1;min-width:150px}
+
+.info{display:flex;gap:12px;background:var(--blue);border-radius:14px;padding:14px;font-size:14px;margin-bottom:16px;color:var(--navy)}
+.info svg{flex:none;margin-top:2px}
+.info ul{margin:6px 0 0;list-style:none}
+.info li{margin:4px 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:500}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.add{border-style:dashed;border-color:#9FB7C2}
+.chip input{border:0;outline:0;padding:0;width:120px;font-size:14.5px}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #9FB7C2;margin-top:1px}
+.opt b{display:block;font-weight:600}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt.sel{border-color:var(--navy);background:var(--blue2)}
+.opt.sel .dot{border:7px solid var(--navy)}
+
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.scale.s10{grid-template-columns:repeat(10,1fr);gap:4px}
+.scale button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 0;font-weight:600;font-size:17px}
+.scale.s10 button{padding:11px 0;font-size:14px;border-radius:9px}
+.scale button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.scalelbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* Time picker */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 16px}
+.day{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-size:16px;font-weight:600}
+.day.has{border-color:var(--mint-d);border-width:2px}
+.day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-size:14px;font-weight:500}
+.slot.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.free{background:var(--blue);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.free b{display:block;font-size:16px;color:var(--navy);font-weight:600;margin-top:2px}
+
+/* Blind-Vergleich */
+.group{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.group.sel{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ghead b{font-size:18px}
+.pick{border:1px solid var(--navy);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.group.sel .pick{background:var(--navy);color:#fff}
+.person{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--blue2)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--navy)}
+.person .nm{font-weight:600}
+.person .rl{font-size:13px;color:var(--muted)}
+.person .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.person .tags span{font-size:12px;background:var(--blue2);border-radius:7px;padding:3px 8px}
+.person q{display:block;font-size:13px;color:var(--muted);margin-top:4px;font-style:italic}
+
+/* Prototyp */
+.protolist{list-style:none;counter-reset:t}
+.protolist li{counter-increment:t;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:15px}
+.protolist li::before{content:counter(t);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.protolist li.ok::before{content:"✓";background:var(--mint)}
+.protolist li.skip::before{content:"–";background:#F3D9D2}
+.pt{position:fixed;inset:0;background:#E4E9EF;z-index:30;display:none;flex-direction:column}
+.pt.on{display:flex}
+.ptbar{background:var(--navy);color:#fff;padding:12px 16px calc(12px) ;padding-top:calc(12px + env(safe-area-inset-top))}
+.ptbar .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.ptbar .task{font-weight:600;font-size:16px;margin:3px 0 10px;line-height:1.35}
+.ptbar .acts{display:flex;gap:8px}
+.ptbar .acts button{flex:1;border:0;border-radius:10px;padding:9px;font-weight:600;font-size:14px}
+.ptbar .done{background:var(--mint);color:var(--navy)}
+.ptbar .giveup{background:var(--navy2);color:#fff}
+.ptstage{flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding-top:8px}
+.ptphone{width:390px;height:844px;border:0;border-radius:30px;background:#fff;box-shadow:0 18px 50px rgba(2,47,64,.18);transform-origin:top center}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:var(--mint);color:var(--navy);font-weight:700;padding:16px 24px;border-radius:16px;box-shadow:0 10px 30px rgba(2,47,64,.25);opacity:0;transition:.25s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* Premium */
+.budget{position:sticky;top:0;z-index:4;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.budget b{font-size:22px;color:var(--mint)}
+.feat{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px}
+.feat .cb{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid #9FB7C2;display:grid;place-items:center;color:#fff;font-size:15px}
+.feat.sel{border-color:var(--navy);background:var(--blue2)}
+.feat.sel .cb{background:var(--navy);border-color:var(--navy)}
+.feat.dis{opacity:.45}
+.feat .tx{flex:1}
+.feat .tx b{display:block;font-weight:600;font-size:15px}
+.feat .tx small{color:var(--muted);font-size:13px}
+.feat .pr{font-weight:700}
+
+/* Dashboard-Vorschau */
+.dash{position:relative;width:100%;aspect-ratio:1280/880;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:16px}
+.dash iframe{position:absolute;left:0;top:0;width:1280px;height:880px;border:0;transform-origin:0 0;pointer-events:none}
+.price{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:18px 0 6px}
+.price b{display:block;font-size:24px;color:var(--mint);margin:2px 0}
+.price small{color:#C9DCE2}
+
+.ds{border-radius:16px;padding:16px;margin-bottom:12px}
+.ds.yes{background:var(--white);border:1px solid var(--line)}
+.ds.no{background:var(--navy);color:#fff}
+.ds h4{font-size:15px;font-weight:700;margin-bottom:8px}
+.ds li{list-style:none;margin:6px 0;padding-left:22px;position:relative;font-size:15px}
+.ds.yes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.ds.no li::before{content:"✕";position:absolute;left:0;color:var(--mint);font-weight:700}
+
+.err{color:#C0392B;font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+.warn{background:#FFF4D6;border:1px solid #E8C35A;border-radius:12px;padding:12px;font-size:13.5px;color:#5A4500;margin-bottom:16px}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 28%);padding:28px 22px calc(18px + env(safe-area-inset-bottom));z-index:10}
+nav .in{max-width:436px;margin:0 auto}
+.go{width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:17px;font-weight:600;font-size:17px}
+.go:disabled{opacity:.6}
+.check{width:58px;height:58px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:20px 0 22px}
+</style>
+</head>
+<body>
+
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro">
+  <div class="wrap">
+    <img class="logo" src="prototyp/assets/logo-mint.png" alt="flurfunk">
+    <h1>Vernetzt über alle <em>Abteilungen.</em></h1>
+    <p>Flurfunk bringt Kolleg:innen aus verschiedenen Abteilungen zusammen, zum Lunch, Kaffee oder After-Work, und zwar nur dann, wenn alle auch wirklich Zeit haben. Wir entwickeln die App an der Hochschule München und möchten wissen, was du davon hältst.</p>
+    <div id="cfgwarn"></div>
+    <label class="consent"><input type="checkbox" id="consent">
+      <span>Ich bin einverstanden, dass meine Angaben für ein Studienprojekt der Hochschule München gespeichert und ausgewertet werden. Sie werden nicht weitergegeben und spätestens im Februar 2027 gelöscht.</span>
+    </label>
+    <div class="rolelbl">Wer bist du?</div>
+    <button class="startbtn" data-role="ma">Ich bin Mitarbeiter:in<small>ca. 10 Minuten · inkl. App ausprobieren</small><span>→</span></button>
+    <button class="startbtn alt" data-role="hr">Ich arbeite in HR / Personal<small>ca. 4 Minuten</small><span>→</span></button>
+    <div class="err" id="introErr"></div>
+  </div>
+</section>
+
+<main>
+  <div class="top" id="top">
+    <button class="backbtn" id="back" aria-label="Zurück"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="segs" id="segs"></div>
+    <span class="stepno" id="stepno"></span>
+  </div>
+
+  <!-- ===== MITARBEITENDE ===== -->
+  <section class="step" data-step="vorher">
+    <div class="over">Kurze Frage vorab</div>
+    <h1>Würdest du so eine App nutzen?</h1>
+    <p class="lead">Eine App, die dein Arbeitgeber bereitstellt und die dich mit Kolleg:innen aus anderen Abteilungen zusammenbringt, z. B. für ein gemeinsames Mittagessen.</p>
+    <div class="opts" data-single="vorher"></div>
+    <div class="err" data-err="vorher"></div>
+  </section>
+
+  <section class="step" data-step="person">
+    <div class="over">Dein Steckbrief</div>
+    <h1>Wer bist du?</h1>
+    <div class="info">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>
+      <div><b>Du entscheidest bei jeder Angabe, wer sie sieht:</b>
+        <ul>
+          <li>👁 <b>Sichtbar</b>: Kolleg:innen, mit denen du ein Treffen hast, sehen die Angabe in deinem Profil.</li>
+          <li>🔒 <b>Privat</b>: Niemand sieht sie. Flurfunk nutzt sie nur im Hintergrund, um passende Leute für dich zu finden.</li>
+        </ul>
+        <div style="margin-top:6px">Was du gar nicht teilen willst, lässt du einfach leer.</div>
+      </div>
+    </div>
+    <div class="card" id="personCard"><div class="cardhead">🔒 In der App aus deinem Firmenkonto übernommen</div></div>
+    <h3>Ein Satz über mich <small>max. 150 Zeichen</small></h3>
+    <div id="satzBox"></div>
+  </section>
+
+  <section class="step" data-step="themen">
+    <div class="over">Wähle jeweils bis zu 3</div>
+    <h1>Deine Themen</h1>
+    <div id="themenBox"></div>
+  </section>
+
+  <section class="step" data-step="praef">
+    <div class="over">Wie möchtest du dich treffen?</div>
+    <h1>Deine Vorlieben</h1>
+    <div id="praefBox"></div>
+  </section>
+
+  <section class="step" data-step="zeit">
+    <div class="over">Wann bist du frei?</div>
+    <h1>Deine Zeit</h1>
+    <p class="lead">Flurfunk schlägt nur Treffen vor, wenn alle gleichzeitig frei sind. Wie möchtest du deine freien Zeiten teilen?</p>
+    <div class="opts" id="zeitopts"></div>
+    <div class="err" data-err="zeit"></div>
+    <div id="zeitExtra"></div>
+  </section>
+
+  <section class="step" data-step="blind">
+    <div class="over">Zwei Gruppenvorschläge</div>
+    <h1>Mit wem würdest du lieber essen gehen?</h1>
+    <p class="lead">Stell dir vor, Flurfunk schlägt dir eine dieser Gruppen für einen Lunch vor. Welche würdest du lieber treffen?</p>
+    <div id="groups"></div>
+    <div class="err" data-err="blind"></div>
+    <div id="rateBox"></div>
+  </section>
+
+  <section class="step" data-step="proto">
+    <div class="over">Jetzt wird's praktisch</div>
+    <h1>Probier die App aus</h1>
+    <p class="lead">Wir zeigen dir unseren klickbaren Prototyp. Löse dabei vier kleine Aufgaben. Es gibt kein Richtig oder Falsch: Wenn du nicht weiterkommst, liegt das an uns, nicht an dir.</p>
+    <ol class="protolist" id="protolist"></ol>
+    <button class="go" id="protoStart" style="margin-top:8px">Prototyp öffnen</button>
+    <div class="err" data-err="proto"></div>
+  </section>
+
+  <section class="step" data-step="protorate">
+    <div class="over">Dein Eindruck</div>
+    <h1>Wie fandest du die App?</h1>
+    <div id="protorateBox"></div>
+  </section>
+
+  <section class="step" data-step="premium">
+    <div class="over">Ein kleines Gedankenspiel</div>
+    <h1>Stell dir dein Wunschpaket zusammen</h1>
+    <p class="lead">Die Grundfunktionen sind für dich kostenlos. Du hast <b>10 € Spielgeld</b> für Extras. Was würdest du dir holen?</p>
+    <div class="budget"><span>Übrig</span><b id="budgetLeft">10 €</b></div>
+    <div id="feats"></div>
+    <h3>Würdest du dein Paket für 4,99 € im Monat mit echtem Geld kaufen?</h3>
+    <div class="opts" data-single="premium_kaufen"></div>
+    <div class="err" data-err="premium"></div>
+  </section>
+
+  <section class="step" data-step="ds">
+    <div class="over">Gut zu wissen</div>
+    <h1>Was dein Arbeitgeber sieht</h1>
+    <div class="ds yes"><h4>Dein Arbeitgeber sieht</h4><ul>
+      <li>dass Flurfunk im Unternehmen genutzt wird</li>
+      <li>anonyme Gesamtzahlen, z. B. Treffen pro Monat, erst ab 5 Personen pro Gruppe</li>
+    </ul></div>
+    <div class="ds no"><h4>Dein Arbeitgeber sieht nicht</h4><ul>
+      <li>wer sich mit wem trifft</li>
+      <li>deinen Steckbrief</li>
+      <li>deine Kalendereinträge oder was in Terminen steht</li>
+      <li>deine Nachrichten und dein Feedback zu Treffen</li>
+    </ul></div>
+    <div class="info">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+      <div>Aus deinem Kalender liest Flurfunk nur „frei“ oder „belegt“, nie den Inhalt eines Termins.</div>
+    </div>
+  </section>
+
+  <section class="step" data-step="nachher">
+    <div class="over">Letzte Frage</div>
+    <h1>Und jetzt: Würdest du Flurfunk nutzen?</h1>
+    <div class="opts" data-single="nachher"></div>
+    <div class="err" data-err="nachher"></div>
+    <h3>Lust auf einen echten Lunch? <small>optional</small></h3>
+    <p class="lead" style="margin:0 0 10px;font-size:14px">Wir vermitteln dir eine Person oder Gruppe aus einer anderen Abteilung und melden uns per Mail.</p>
+    <input type="email" id="kontakt" placeholder="deine@mail.de" autocomplete="email">
+  </section>
+
+  <!-- ===== HR ===== -->
+  <section class="step" data-step="hr1">
+    <div class="over">Für Personalverantwortliche</div>
+    <h1>Wie ist es bei euch?</h1>
+    <div id="hr1Box"></div>
+  </section>
+
+  <section class="step" data-step="hr2">
+    <div class="over">Flurfunk für Unternehmen</div>
+    <h1>Das HR-Dashboard</h1>
+    <p class="lead">So würdet ihr sehen, wie gut sich eure Leute vernetzen, nur anonym und erst ab 5 Personen pro Gruppe.</p>
+    <div class="dash" id="dash"><iframe src="prototyp/screens/Dashboard.html" title="HR-Dashboard" tabindex="-1" loading="lazy"></iframe></div>
+    <div id="hr2Box"></div>
+  </section>
+
+  <section class="step" data-step="hr3">
+    <div class="over">Fast geschafft</div>
+    <h1>Würdet ihr es testen?</h1>
+    <div id="hr3Box"></div>
+  </section>
+
+  <section class="step" data-step="danke">
+    <div class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Danke dir!</h1>
+    <p class="lead" id="dankeText" style="margin-top:0">Deine Antworten sind angekommen. Du hilfst uns enorm dabei, Flurfunk besser zu machen.</p>
+  </section>
+</main>
+
+<nav id="nav"><div class="in"><button class="go" id="next">Weiter</button></div></nav>
+
+<!-- Prototyp-Vollbild -->
+<div class="pt" id="pt">
+  <div class="ptbar">
+    <div class="lbl" id="ptLbl">Aufgabe 1 von 4</div>
+    <div class="task" id="ptTask"></div>
+    <div class="acts"><button class="giveup" id="ptGiveup">Komme nicht weiter</button><button class="done" id="ptDone">Geschafft</button></div>
+  </div>
+  <div class="ptstage" id="ptStage"><iframe class="ptphone" id="ptFrame" title="Flurfunk-Prototyp"></iframe></div>
+</div>
+<div class="toast" id="toast">Super, geschafft! ✓</div>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const S = { a:{}, vis:{}, sel:{}, slots:{}, role:null };
+  const FLOWS = {
+    ma: ["vorher","person","themen","praef","zeit","blind","proto","protorate","premium","ds","nachher","danke"],
+    hr: ["hr1","hr2","hr3","danke"]
+  };
+  let flow = [], cur = 0;
+  const USE = ["Ja, auf jeden Fall","Eher ja","Eher nein","Nein"];
+
+  /* ---------- Bausteine ---------- */
+  const VIS_TEXT = { sichtbar:"Deine Treffen-Partner:innen sehen das in deinem Profil.", privat:"Niemand sieht das. Wird nur fürs Matching genutzt." };
+  function visToggle(id){
+    S.vis[id] = S.vis[id] || "sichtbar";
+    const w = el("div", "vis"), tog = el("div", "tog"), what = el("span", "what");
+    [["sichtbar","👁 Sichtbar"],["privat","🔒 Privat"]].forEach(([v, l]) => {
+      const b = el("button", null, l); b.type = "button"; b.dataset.v = v;
+      b.onclick = () => { S.vis[id] = v; paint(); }; tog.appendChild(b);
+    });
+    const paint = () => { $$("button", tog).forEach(b => b.classList.toggle("sel", b.dataset.v === S.vis[id])); what.textContent = VIS_TEXT[S.vis[id]]; };
+    w.append(tog, what); paint(); return w;
+  }
+
+  function single(container, key, opts){
+    container.innerHTML = "";
+    opts.forEach(o => {
+      const lbl = typeof o === "string" ? o : o.t, val = typeof o === "string" ? o : o.id;
+      const b = el("button", "opt"); b.type = "button"; b.dataset.v = val;
+      const txt = el("span"); txt.appendChild(el("b", null, lbl)); if (o.d) txt.appendChild(el("small", null, o.d));
+      b.append(el("span", "dot"), txt);
+      b.onclick = () => { S.a[key] = val; $$(".opt", container).forEach(x => x.classList.toggle("sel", x === b)); if (key === "zeit") zeitExtra(); clearErr(); };
+      container.appendChild(b);
+    });
+  }
+
+  function scale(host, key, title, lo, hi, n){
+    n = n || 5;
+    if (title) host.appendChild(el("h3", null, title));
+    const box = el("div", "scale" + (n === 10 ? " s10" : ""));
+    for (let i = 1; i <= n; i++){
+      const b = el("button", null, String(i)); b.type = "button";
+      b.onclick = () => { S.a[key] = i; $$("button", box).forEach(x => x.classList.toggle("sel", x === b)); clearErr(); };
+      box.appendChild(b);
+    }
+    host.appendChild(box);
+    const l = el("div", "scalelbl"); l.append(el("span", null, lo), el("span", null, hi)); host.appendChild(l);
+  }
+
+  function chipGroup(host, id, title, opts, cfg){
+    cfg = cfg || {};
+    S.sel[id] = S.sel[id] || [];
+    const h = el("h3"); h.append(document.createTextNode(title));
+    const cnt = el("small"); h.appendChild(cnt); host.appendChild(h);
+    if (cfg.sub) host.appendChild(el("div", "sub", cfg.sub));
+    const box = el("div", "chips"); host.appendChild(box);
+    const max = cfg.max || 99;
+    const refresh = () => {
+      $$(".chip:not(.add)", box).forEach(c => c.classList.toggle("sel", S.sel[id].includes(c.dataset.v)));
+      cnt.textContent = cfg.max ? S.sel[id].length + " / " + max : (cfg.hint || "");
+    };
+    const toggle = v => {
+      let arr = S.sel[id];
+      const excl = cfg.exclusive || ["Egal"];
+      if (cfg.single) arr = arr.includes(v) ? [] : [v];
+      else if (excl.includes(v)) arr = arr.includes(v) ? [] : [v];
+      else {
+        arr = arr.filter(x => !excl.includes(x));
+        if (arr.includes(v)) arr = arr.filter(x => x !== v);
+        else if (arr.length < max) arr = [...arr, v];
+      }
+      S.sel[id] = arr; refresh(); clearErr();
+    };
+    const mk = v => { const c = el("button", "chip", v); c.type = "button"; c.dataset.v = v; c.onclick = () => toggle(v); return c; };
+    opts.forEach(o => box.appendChild(mk(o)));
+    if (cfg.custom){
+      const add = el("button", "chip add", "+ Eigenes"); add.type = "button";
+      add.onclick = () => {
+        if (add.querySelector("input")) return;
+        add.textContent = ""; const i = el("input"); i.placeholder = "Eingeben …"; add.appendChild(i); i.focus();
+        const commit = () => {
+          const v = i.value.trim().slice(0, 40);
+          add.textContent = "+ Eigenes";
+          if (v && !$$(".chip", box).some(c => c.dataset.v === v)){
+            box.insertBefore(mk(v), add);
+            if (S.sel[id].length < max) S.sel[id] = [...S.sel[id], v];
+          }
+          refresh();
+        };
+        i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); commit(); } };
+        i.onblur = commit;
+      };
+      box.appendChild(add);
+    }
+    if (cfg.vis) host.appendChild(visToggle(id));
+    refresh();
+  }
+
+  function textField(host, key, title, ph, sub){
+    host.appendChild(el("h3", null, title));
+    if (sub) host.appendChild(el("div", "sub", sub));
+    const t = el("textarea"); t.placeholder = ph || ""; t.style.marginTop = "8px";
+    t.oninput = () => S.a[key] = t.value.trim(); host.appendChild(t);
+  }
+
+  /* ---------- Steckbrief ---------- */
+  const PERSON = [
+    {id:"vorname", l:"Vorname", ph:"z. B. Lena", ac:"given-name"},
+    {id:"rolle", l:"Rolle", ph:"z. B. Marketing Managerin"},
+    {id:"abteilung", l:"Abteilung", ph:"z. B. Marketing"},
+    {id:"standort", l:"Standort", ph:"z. B. München"},
+    {id:"branche", l:"Branche", ph:"z. B. Medien"}
+  ];
+  PERSON.forEach(f => {
+    const r = el("div", "row"), lab = el("label", null, f.l);
+    const i = el("input"); i.type = "text"; i.id = "f_" + f.id; lab.htmlFor = i.id; i.placeholder = f.ph; if (f.ac) i.autocomplete = f.ac;
+    i.oninput = () => S.a[f.id] = i.value.trim();
+    r.append(lab, i, visToggle(f.id)); $("#personCard").appendChild(r);
+  });
+  (() => { const t = el("textarea"); t.maxLength = 150; t.placeholder = "z. B. Neu in der Stadt und immer für einen Kaffee zu haben.";
+    t.oninput = () => S.a.satz = t.value.trim(); $("#satzBox").append(t, visToggle("satz")); })();
+
+  const GUT = ["Präsentieren","Excel","Social Media","Organisieren","Programmieren","Kundengespräche"];
+  const LERN = ["KI-Tools","Führung","Datenanalyse","Vertrieb","Design","Projektmanagement"];
+  const HOB = ["Bouldern","Kochen","Laufen","Reisen","Podcasts","Brettspiele"];
+  chipGroup($("#themenBox"), "gut", "Darin bin ich gut", GUT, {max:3, custom:true, vis:true});
+  chipGroup($("#themenBox"), "lernen", "Darüber möchte ich mehr erfahren", LERN, {max:3, custom:true, vis:true});
+  chipGroup($("#themenBox"), "hobbys", "Meine Hobbys & Interessen", HOB, {max:3, custom:true, vis:true});
+  chipGroup($("#praefBox"), "wen", "Wen möchtest du kennenlernen?", ["Andere Abteilungen","Andere Berufsfelder","Egal"], {sub:"Mehrfachauswahl", vis:true});
+  chipGroup($("#praefBox"), "gruppe", "Lieber zu zweit oder in der Gruppe?", ["Zu zweit","Gruppe (3–4)","Egal"], {single:true, sub:"Eine Option", vis:true});
+  chipGroup($("#praefBox"), "formate", "Bevorzugte Formate", ["Lunch","After-Work","Aktivität (Sport, Kurs)","Spieleabend","Themenabend","Fachlicher Austausch","Am Wochenende"], {hint:"Mehrfachauswahl", vis:true});
+
+  /* ---------- Zeit ---------- */
+  const ZEIT = [
+    {id:"sync", t:"Kalender verbinden", d:"Termine werden automatisch blockiert. Flurfunk sieht nur „frei“ oder „belegt“. (Im Test wird nichts verbunden.)"},
+    {id:"manuell", t:"Freie Zeiten selbst eintragen", d:"Du tippst an, wann du typischerweise Zeit hast."},
+    {id:"nach_match", t:"Erst nach einem Match freigeben", d:"Du teilst deine Zeiten erst, wenn ein Treffen feststeht."},
+    {id:"gar_nicht", t:"Gar nicht freigeben", d:"Du stimmst Termine lieber selbst ab."}
+  ];
+  const zeitOrder = shuffle(ZEIT);
+  S.a.zeit_reihenfolge = zeitOrder.map(z => z.id).join(" > ");
+  single($("#zeitopts"), "zeit", zeitOrder);
+
+  const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
+  const DAYN = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
+  const TIMES = []; for (let h = 8; h <= 20; h++){ TIMES.push(String(h).padStart(2,"0")+":00"); if (h < 20) TIMES.push(String(h).padStart(2,"0")+":30"); }
+  let activeDay = "Mo";
+  function ranges(list){
+    const idx = list.map(t => TIMES.indexOf(t)).sort((a,b) => a-b), out = [];
+    const end = i => { const [h,m] = TIMES[i].split(":").map(Number); const t = h*60+m+30; return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); };
+    let s = null, p = null;
+    idx.forEach(i => { if (s === null){ s = p = i; } else if (i === p+1){ p = i; } else { out.push(TIMES[s]+"–"+end(p)); s = p = i; } });
+    if (s !== null) out.push(TIMES[s]+"–"+end(p));
+    return out.join(" · ");
+  }
+  function zeitExtra(){
+    const host = $("#zeitExtra"); host.innerHTML = "";
+    const v = S.a.zeit;
+    if (v === "manuell"){
+      host.appendChild(el("h3", null, "Wann hast du typischerweise Zeit?"));
+      const days = el("div", "days"); host.appendChild(days);
+      const head = el("h3"); const dn = el("small"); head.append(document.createTextNode("Halbstündig antippen"), dn); host.appendChild(head);
+      const slots = el("div", "slots"); host.appendChild(slots);
+      const free = el("div", "free"); host.appendChild(free);
+      const render = () => {
+        days.innerHTML = "";
+        DAYS.forEach(d => { const b = el("button", "day", d); b.type = "button";
+          b.classList.toggle("sel", d === activeDay); b.classList.toggle("has", (S.slots[d]||[]).length > 0);
+          b.onclick = () => { activeDay = d; render(); }; days.appendChild(b); });
+        dn.textContent = DAYN[activeDay];
+        slots.innerHTML = "";
+        TIMES.forEach(t => { const list = S.slots[activeDay] || []; const b = el("button", "slot", t); b.type = "button";
+          b.classList.toggle("sel", list.includes(t));
+          b.onclick = () => { const l = S.slots[activeDay] || []; S.slots[activeDay] = l.includes(t) ? l.filter(x => x !== t) : [...l, t]; render(); };
+          slots.appendChild(b); });
+        free.innerHTML = ""; free.append(document.createTextNode("Frei am " + DAYN[activeDay]), el("b", null, ranges(S.slots[activeDay] || []) || "Noch nichts ausgewählt"));
+      };
+      render();
+    } else if (v === "nach_match" || v === "gar_nicht"){
+      textField(host, "zeit_grund", "Magst du kurz sagen, warum?", "z. B. Datenschutz, zu aufwendig, …", "optional");
+    }
+  }
+  function userTimeOfDay(){
+    if (S.a.zeit !== "manuell") return null;
+    let mit = 0, abd = 0, mor = 0;
+    Object.values(S.slots).flat().forEach(t => { const h = +t.slice(0,2); if (h < 11) mor++; else if (h < 15) mit++; else abd++; });
+    if (!mit && !abd && !mor) return null;
+    return mit >= abd && mit >= mor ? "mittags" : abd >= mor ? "abends" : "morgens";
+  }
+
+  /* ---------- Blind-Vergleich ---------- */
+  const POOL = [
+    {n:"Jonas", r:"Sales Manager", a:"Vertrieb", h:["Bouldern","Podcasts","Reisen"], t:["Kundengespräche","Verhandeln"], l:["Social Media"], z:"mittags", s:"Neu in München und immer für einen Podcast-Tipp zu haben."},
+    {n:"Sara", r:"Backend-Entwicklerin", a:"IT", h:["Brettspiele","Laufen","Kochen"], t:["Programmieren","Datenanalyse"], l:["Führung"], z:"mittags", s:"Kaffee schwarz, Code sauber."},
+    {n:"Tim", r:"Controller", a:"Finanzen", h:["Laufen","Reisen","Fußball"], t:["Excel","Datenanalyse"], l:["KI-Tools"], z:"abends", s:"Zahlen sind meine Sprache, Laufen mein Ausgleich."},
+    {n:"Mia", r:"Recruiterin", a:"HR", h:["Kochen","Yoga","Podcasts"], t:["Präsentieren","Organisieren"], l:["Datenanalyse"], z:"mittags", s:"Ich kenne gefühlt jede:n im Haus, außer dir."},
+    {n:"Leon", r:"Produktdesigner", a:"Produkt", h:["Fotografie","Bouldern","Brettspiele"], t:["Design","Präsentieren"], l:["Programmieren"], z:"abends", s:"Ich zeichne ständig, auch in Meetings."},
+    {n:"Aylin", r:"Content Managerin", a:"Marketing", h:["Reisen","Kochen","Lesen"], t:["Social Media","Design"], l:["Vertrieb"], z:"mittags", s:"Immer auf der Suche nach dem besten Mittagstisch."},
+    {n:"Felix", r:"IT-Support", a:"IT", h:["Gaming","Fußball","Brettspiele"], t:["Organisieren","Kundengespräche"], l:["Projektmanagement"], z:"abends", s:"Hast du's schon mit Neustarten probiert?"},
+    {n:"Clara", r:"Projektmanagerin", a:"Operations", h:["Laufen","Podcasts","Wandern"], t:["Projektmanagement","Organisieren"], l:["KI-Tools"], z:"morgens", s:"Frühaufsteherin mit Liebe zu To-do-Listen."},
+    {n:"Ben", r:"Einkäufer", a:"Einkauf", h:["Kochen","Fußball","Musik"], t:["Verhandeln","Excel"], l:["Design"], z:"mittags", s:"Ich koche besser, als ich verhandle. Und ich verhandle gut."},
+    {n:"Hannah", r:"Juristin", a:"Recht", h:["Lesen","Yoga","Reisen"], t:["Präsentieren","Verhandeln"], l:["Social Media"], z:"abends", s:"Kleingedrucktes ist mein Ding, Smalltalk lern ich noch."},
+    {n:"David", r:"Data Analyst", a:"Finanzen", h:["Bouldern","Brettspiele","Podcasts"], t:["Datenanalyse","Programmieren"], l:["Präsentieren"], z:"mittags", s:"Ich finde in jeder Tabelle eine Geschichte."},
+    {n:"Lina", r:"Werkstudentin", a:"Marketing", h:["Laufen","Kochen","Fotografie"], t:["Social Media","Präsentieren"], l:["Führung"], z:"mittags", s:"Neu hier und neugierig auf alles."},
+    {n:"Marco", r:"Teamleiter Logistik", a:"Logistik", h:["Wandern","Kochen","Musik"], t:["Führung","Organisieren"], l:["KI-Tools"], z:"morgens", s:"Bei mir kommt alles pünktlich an, auch ich."},
+    {n:"Elif", r:"UX-Researcherin", a:"Produkt", h:["Reisen","Podcasts","Yoga"], t:["Präsentieren","Datenanalyse"], l:["Vertrieb"], z:"abends", s:"Ich frage gern „Warum?“, auch privat."}
+  ];
+  const COLORS = ["#AAFCB8","#D6E9F6","#EAF0F7"];
+  let blindSides = null;
+  function score(p){
+    const hob = S.sel.hobbys || [], gut = S.sel.gut || [], lern = S.sel.lernen || [];
+    let s = 0;
+    p.h.forEach(x => { if (hob.includes(x)) s += 3; });
+    p.t.forEach(x => { if (lern.includes(x)) s += 2; });
+    p.l.forEach(x => { if (gut.includes(x)) s += 2; });
+    const ab = (S.a.abteilung || "").toLowerCase();
+    if (ab && p.a.toLowerCase() !== ab) s += 1;
+    const tod = userTimeOfDay(), fm = S.sel.formate || [];
+    if (tod) { if (p.z === tod) s += 2; }
+    else if (fm.includes("Lunch") && p.z === "mittags") s += 1;
+    else if (fm.includes("After-Work") && p.z === "abends") s += 1;
+    return s + Math.random() * .5;
+  }
+  function buildGroups(){
+    const ab = (S.a.abteilung || "").toLowerCase();
+    const ranked = [...POOL].sort((x, y) => score(y) - score(x));
+    const matched = [];
+    for (const p of ranked){ if (matched.length < 3 && p.a.toLowerCase() !== ab && !matched.some(m => m.a === p.a)) matched.push(p); }
+    const rest = shuffle(POOL.filter(p => !matched.includes(p)));
+    const random = rest.slice(0, 3);
+    const matchedFirst = Math.random() < .5;
+    blindSides = { A: matchedFirst ? matched : random, B: matchedFirst ? random : matched, matchedSide: matchedFirst ? "A" : "B" };
+    S.a.blind_gruppe_A = blindSides.A.map(p => p.n).join(", ");
+    S.a.blind_gruppe_B = blindSides.B.map(p => p.n).join(", ");
+    renderGroups();
+  }
+  const ZTXT = {mittags:"Meist mittags frei", abends:"Meist abends frei", morgens:"Meist morgens frei"};
+  function renderGroups(){
+    const host = $("#groups"); host.innerHTML = "";
+    ["A","B"].forEach(side => {
+      const g = el("div", "group"); g.dataset.side = side;
+      const head = el("div", "ghead"); head.appendChild(el("b", null, "Gruppe " + side));
+      const pick = el("button", "pick", "Diese Gruppe"); pick.type = "button";
+      pick.onclick = () => { S.a.blind_wahl = side; $$(".group", host).forEach(x => x.classList.toggle("sel", x === g)); $$(".group .pick", host).forEach(x => x.textContent = x === pick ? "Gewählt ✓" : "Diese Gruppe"); clearErr(); };
+      head.appendChild(pick); g.appendChild(head);
+      blindSides[side].forEach((p, i) => {
+        const row = el("div", "person");
+        const av = el("div", "av", p.n.slice(0,2).toUpperCase()); av.style.background = COLORS[i % 3];
+        const tx = el("div");
+        tx.append(el("div", "nm", p.n), el("div", "rl", p.r + " · " + p.a));
+        const tags = el("div", "tags"); [...p.h, ...p.t.slice(0,1)].forEach(t => tags.appendChild(el("span", null, t)));
+        tags.appendChild(el("span", null, "🕒 " + ZTXT[p.z]));
+        tx.appendChild(tags); tx.appendChild(el("q", null, p.s));
+        row.append(av, tx); g.appendChild(row);
+      });
+      host.appendChild(g);
+    });
+    const rb = $("#rateBox"); rb.innerHTML = "";
+    scale(rb, "blind_bewertung_A", "Wie gern würdest du Gruppe A treffen?", "gar nicht", "sehr gern", 10);
+    scale(rb, "blind_bewertung_B", "Wie gern würdest du Gruppe B treffen?", "gar nicht", "sehr gern", 10);
+  }
+
+  /* ---------- Prototyp-Test ---------- */
+  const TASKS = [
+    {t:"Du hast heute einen Lunch-Vorschlag bekommen. Schau dir an, mit wem, und sag zu.", target:"Treffen.html"},
+    {t:"Finde heraus, welche Kolleg:innen heute gleichzeitig mit dir frei sind.", target:"Match.html"},
+    {t:"Finde ein Event oder eine Gruppe im Haus, bei der du mitmachen könntest.", target:"Communities.html"},
+    {t:"Dein Lunch mit Jonas ist vorbei. Gib Feedback, wie es war.", target:"Feedback.html"}
+  ];
+  const PT = { i:0, res:[], t0:0, clicks:0, path:[] };
+  function renderProtoList(){
+    const ol = $("#protolist"); ol.innerHTML = "";
+    TASKS.forEach((t, i) => { const li = el("li", null, t.t); if (PT.res[i]) li.className = PT.res[i].status === "geschafft" || PT.res[i].status === "selbst_geschafft" ? "ok" : "skip"; ol.appendChild(li); });
+    $("#protoStart").textContent = PT.res.length >= TASKS.length ? "Nochmal frei ausprobieren" : PT.res.length ? "Weitermachen" : "Prototyp öffnen";
+  }
+  renderProtoList();
+  function fitPhone(){
+    const st = $("#ptStage"), f = $("#ptFrame");
+    const s = Math.min(1, (st.clientWidth - 16) / 390, (st.clientHeight - 12) / 844);
+    f.style.transform = "scale(" + s + ")";
+    f.style.marginBottom = (-844 * (1 - s)) + "px";
+  }
+  window.addEventListener("resize", () => { if ($("#pt").classList.contains("on")) fitPhone(); });
+  const free = { on:false };
+  function openProto(){
+    free.on = PT.res.length >= TASKS.length;
+    if (!free.on) PT.i = PT.res.length;
+    $("#pt").classList.add("on"); document.body.style.overflow = "hidden";
+    startTask();
+    requestAnimationFrame(fitPhone);
+  }
+  function startTask(){
+    if (free.on){
+      $("#ptLbl").textContent = "Freies Ausprobieren";
+      $("#ptTask").textContent = "Klick dich frei durch die App. Wenn du fertig bist, tippe auf „Zurück zur Umfrage“.";
+      $("#ptGiveup").style.display = "none"; $("#ptDone").textContent = "Zurück zur Umfrage";
+    } else {
+      $("#ptLbl").textContent = "Aufgabe " + (PT.i + 1) + " von " + TASKS.length;
+      $("#ptTask").textContent = TASKS[PT.i].t;
+      $("#ptGiveup").style.display = ""; $("#ptDone").textContent = "Geschafft";
+    }
+    PT.t0 = Date.now(); PT.clicks = -1; PT.path = [];
+    $("#ptFrame").src = "prototyp/screens/Main.html";
+  }
+  function finishTask(status){
+    if (free.on){ closeProto(); return; }
+    PT.res[PT.i] = { status, sek: Math.round((Date.now() - PT.t0) / 1000), klicks: Math.max(0, PT.clicks), pfad: PT.path.join(">") };
+    PT.i++;
+    if (PT.i >= TASKS.length) closeProto(); else startTask();
+  }
+  function closeProto(){ $("#pt").classList.remove("on"); document.body.style.overflow = ""; $("#ptFrame").src = "about:blank"; renderProtoList(); clearErr(); }
+  $("#ptFrame").addEventListener("load", () => {
+    if (!$("#pt").classList.contains("on")) return;
+    PT.clicks++;
+    let page = "";
+    try { page = $("#ptFrame").contentWindow.location.pathname.split("/").pop(); } catch(e){ return; }
+    if (!page || page === "blank") return;
+    PT.path.push(page.replace(".html",""));
+    if (!free.on && page === TASKS[PT.i].target){
+      const tst = $("#toast"); tst.classList.add("on");
+      setTimeout(() => { tst.classList.remove("on"); finishTask("geschafft"); }, 1100);
+    }
+  });
+  $("#protoStart").onclick = openProto;
+  $("#ptDone").onclick = () => finishTask("selbst_geschafft");
+  $("#ptGiveup").onclick = () => finishTask("aufgegeben");
+
+  (() => {
+    const h = $("#protorateBox");
+    scale(h, "proto_bedienung", "Wie leicht war die App zu bedienen?", "sehr schwer", "sehr leicht");
+    scale(h, "proto_design", "Wie gefällt dir das Design?", "gar nicht", "sehr gut");
+    chipGroup(h, "proto_nuetzlich", "Was findest du am nützlichsten?", ["Lunch-Vorschläge","Zeit-Match","Chat","Communities & Events","Gesprächseinstiege","Feedback nach Treffen"], {max:2, sub:"bis zu 2"});
+    textField(h, "proto_verwirrend", "Was war verwirrend oder hat dir gefehlt?", "Alles, was dir auffällt …", "optional");
+  })();
+
+  /* ---------- Premium ---------- */
+  const FEATS = [
+    {id:"andere_unternehmen", t:"Treffen mit Menschen aus anderen Unternehmen", d:"Vernetzung über die eigene Firma hinaus", p:5},
+    {id:"exklusive_events", t:"Exklusive Events", d:"z. B. Kochkurs, Tasting, Workshops", p:4},
+    {id:"unbegrenzt", t:"Unbegrenzte Matches", d:"statt 2 Vorschlägen pro Woche", p:3},
+    {id:"filter", t:"Erweiterte Filter", d:"z. B. nach Alter, Standort, Hobbys", p:2},
+    {id:"wunschperson", t:"Wunschperson anfragen", d:"gezielt eine Kollegin oder einen Kollegen treffen", p:2},
+    {id:"einstiege", t:"Premium-Gesprächseinstiege", d:"Spielkarten und Fragen für eure Treffen", p:1}
+  ];
+  S.sel.premium = [];
+  function renderFeats(){
+    const used = S.sel.premium.reduce((s, id) => s + FEATS.find(f => f.id === id).p, 0);
+    $("#budgetLeft").textContent = (10 - used) + " €";
+    const host = $("#feats"); host.innerHTML = "";
+    FEATS.forEach(f => {
+      const on = S.sel.premium.includes(f.id), dis = !on && used + f.p > 10;
+      const b = el("button", "feat" + (on ? " sel" : "") + (dis ? " dis" : "")); b.type = "button";
+      const tx = el("span", "tx"); tx.append(el("b", null, f.t), el("small", null, f.d));
+      b.append(el("span", "cb", on ? "✓" : ""), tx, el("span", "pr", f.p + " €"));
+      b.onclick = () => { if (dis) return; S.sel.premium = on ? S.sel.premium.filter(x => x !== f.id) : [...S.sel.premium, f.id]; renderFeats(); };
+      host.appendChild(b);
+    });
+  }
+  renderFeats();
+  single($('[data-single="premium_kaufen"]'), "premium_kaufen", ["Ja","Vielleicht","Nein"]);
+
+  single($('[data-single="vorher"]'), "vorher", USE);
+  single($('[data-single="nachher"]'), "nachher", USE);
+
+  /* ---------- HR ---------- */
+  (() => {
+    const h1 = $("#hr1Box");
+    scale(h1, "hr_relevanz", "Wie wichtig ist es euch, dass sich Mitarbeitende abteilungsübergreifend vernetzen?", "unwichtig", "sehr wichtig");
+    chipGroup(h1, "hr_bisher", "Was macht ihr dafür bisher?", ["Onboarding-Events","Buddy-/Mentoring-Programm","Firmenfeiern","Lunch-Roulette","Manuelles Matching (z. B. Excel)","Nichts davon"], {exclusive:["Nichts davon"], sub:"Mehrfachauswahl"});
+    chipGroup(h1, "hr_groesse", "Wie viele Mitarbeitende habt ihr?", ["unter 50","50–249","250–999","1.000+"], {single:true});
+    textField(h1, "hr_problem", "Wo hakt es bei der Vernetzung am meisten?", "z. B. neue Leute finden keinen Anschluss, Homeoffice, …", "optional");
+
+    const h2 = $("#hr2Box");
+    chipGroup(h2, "hr_preis_offen", "Was wäre euch so ein Tool pro Mitarbeiter:in und Monat wert?", ["unter 1 €","1–3 €","3–5 €","5–8 €","über 8 €","Kann ich nicht sagen"], {single:true});
+    const pr = el("div", "price"); pr.append(el("small", null, "Geplanter Preis"), el("b", null, "3–5 € pro Mitarbeiter:in / Monat"), el("small", null, "Für Mitarbeitende kostenlos. Jederzeit monatlich kündbar."));
+    h2.appendChild(pr);
+    h2.appendChild(el("h3", null, "Wie findest du diesen Preis?"));
+    const o = el("div", "opts"); h2.appendChild(o); single(o, "hr_preis_bewertung", ["Günstig","Angemessen","Zu teuer"]);
+
+    const h3 = $("#hr3Box");
+    h3.appendChild(el("h3", null, "Würdet ihr Flurfunk einen Monat kostenlos testen?"));
+    const o2 = el("div", "opts"); h3.appendChild(o2); single(o2, "hr_testmonat", ["Ja","Vielleicht","Nein"]);
+    chipGroup(h3, "hr_zustimmung", "Wer müsste bei euch zustimmen?", ["Betriebsrat","Datenschutzbeauftragte:r","IT / IT-Sicherheit","Geschäftsführung","Niemand weiteres"], {exclusive:["Niemand weiteres"], sub:"Mehrfachauswahl"});
+    textField(h3, "hr_ko", "Was wäre für euch ein K.-o.-Kriterium?", "z. B. Kalenderzugriff, Kosten, Datenschutz, …", "optional");
+    h3.appendChild(el("h3", null, "Dürfen wir uns für einen Testmonat melden?"));
+    h3.appendChild(el("div", "sub", "optional"));
+    const f = el("input"); f.type = "text"; f.placeholder = "Unternehmen"; f.style.margin = "8px 0"; f.oninput = () => S.a.hr_firma = f.value.trim();
+    const m = el("input"); m.type = "email"; m.placeholder = "deine@firma.de"; m.autocomplete = "email"; m.oninput = () => S.a.hr_kontakt = m.value.trim();
+    h3.append(f, m);
+  })();
+  function fitDash(){ const d = $("#dash"); $("#dash iframe").style.transform = "scale(" + (d.clientWidth / 1280) + ")"; }
+  window.addEventListener("resize", fitDash);
+
+  /* ---------- Navigation ---------- */
+  function err(step, msg){ const e = $(`[data-err="${step}"]`); if (e) e.textContent = msg; }
+  function clearErr(){ $$(".err").forEach(e => e.textContent = ""); }
+  function valid(){
+    const s = flow[cur];
+    const need = { vorher:"vorher", zeit:"zeit", nachher:"nachher" };
+    if (need[s] && !S.a[need[s]]){ err(s, s === "zeit" ? "Bitte wähle eine Option." : "Bitte wähle eine Antwort."); return false; }
+    if (s === "blind" && (!S.a.blind_wahl || !S.a.blind_bewertung_A || !S.a.blind_bewertung_B)){ err("blind", "Bitte wähle eine Gruppe und bewerte beide."); return false; }
+    if (s === "proto" && PT.res.length < TASKS.length){ err("proto", "Bitte öffne den Prototyp und geh die Aufgaben durch."); return false; }
+    if (s === "premium" && !S.a.premium_kaufen){ err("premium", "Bitte beantworte die Frage unten."); return false; }
+    return true;
+  }
+  function show(){
+    $$(".step").forEach(e => e.classList.toggle("on", e.dataset.step === flow[cur]));
+    const s = flow[cur], n = flow.length - 1;
+    $("#segs").innerHTML = flow.slice(0, -1).map((_, i) => "<i" + (i <= cur ? ' class="on"' : "") + "></i>").join("");
+    $("#stepno").textContent = s === "danke" ? "" : (cur + 1) + " / " + n;
+    $("#top").style.visibility = s === "danke" ? "hidden" : "visible";
+    $("#nav").style.display = s === "danke" ? "none" : "";
+    $("#next").textContent = (s === "nachher" || s === "hr3") ? "Absenden" : s === "ds" ? "Verstanden" : "Weiter";
+    if (s === "blind" && !blindSides) buildGroups();
+    if (s === "hr2") requestAnimationFrame(fitDash);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $$(".startbtn").forEach(b => b.onclick = () => {
+    if (!$("#consent").checked){ $("#introErr").textContent = "Bitte bestätige kurz dein Einverständnis."; return; }
+    S.role = b.dataset.role; flow = FLOWS[S.role]; cur = 0;
+    $("#intro").style.display = "none"; show();
+  });
+  $("#back").onclick = () => { clearErr(); if (cur > 0){ cur--; show(); } else { $("#intro").style.display = ""; } };
+  $("#next").onclick = async () => {
+    if (!valid()) return;
+    const s = flow[cur];
+    if (s === "nachher" || s === "hr3"){ $("#next").disabled = true; $("#next").textContent = "Wird gesendet …"; await submit(); }
+    cur++; clearErr(); show();
+  };
+
+  /* ---------- Absenden ---------- */
+  function payload(){
+    const d = { zeitstempel:new Date().toISOString(), id:Math.random().toString(36).slice(2,10), rolle_befragte:S.role === "hr" ? "HR" : "Mitarbeitende", geraet:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobil" : "desktop" };
+    if (S.role === "hr"){
+      ["hr_relevanz","hr_problem","hr_preis_bewertung","hr_testmonat","hr_ko","hr_firma","hr_kontakt"].forEach(k => d[k] = S.a[k] ?? "");
+      ["hr_bisher","hr_groesse","hr_preis_offen","hr_zustimmung"].forEach(k => d[k] = (S.sel[k] || []).join(", "));
+      return d;
+    }
+    d.vorher = S.a.vorher; d.nachher = S.a.nachher;
+    PERSON.forEach(f => { d[f.id] = S.a[f.id] || ""; d["sichtbar_" + f.id] = S.vis[f.id]; });
+    d.satz = S.a.satz || ""; d.sichtbar_satz = S.vis.satz;
+    ["gut","lernen","hobbys","wen","gruppe","formate"].forEach(k => { d[k] = (S.sel[k] || []).join(", "); d["sichtbar_" + k] = S.vis[k]; });
+    d.zeit_option = S.a.zeit;
+    d.zeit_slots = S.a.zeit === "manuell" ? DAYS.filter(x => (S.slots[x]||[]).length).map(x => x + " " + ranges(S.slots[x])).join(" | ") : "";
+    d.zeit_grund = (S.a.zeit === "nach_match" || S.a.zeit === "gar_nicht") ? (S.a.zeit_grund || "") : "";
+    d.zeit_reihenfolge = S.a.zeit_reihenfolge;
+    // Blind-Vergleich
+    const ms = blindSides.matchedSide, rs = ms === "A" ? "B" : "A";
+    d.blind_matching_gruppe = ms;
+    d.blind_wahl = S.a.blind_wahl;
+    d.blind_wahl_ist_matching = S.a.blind_wahl === ms ? "ja" : "nein";
+    d.blind_bewertung_matching = S.a["blind_bewertung_" + ms];
+    d.blind_bewertung_zufall = S.a["blind_bewertung_" + rs];
+    d.blind_gruppe_A = S.a.blind_gruppe_A; d.blind_gruppe_B = S.a.blind_gruppe_B;
+    // Prototyp
+    TASKS.forEach((t, i) => { const r = PT.res[i] || {}; d[`aufgabe${i+1}_status`] = r.status || ""; d[`aufgabe${i+1}_sekunden`] = r.sek ?? ""; d[`aufgabe${i+1}_klicks`] = r.klicks ?? ""; d[`aufgabe${i+1}_pfad`] = r.pfad || ""; });
+    d.proto_bedienung = S.a.proto_bedienung || ""; d.proto_design = S.a.proto_design || "";
+    d.proto_nuetzlich = (S.sel.proto_nuetzlich || []).join(", "); d.proto_verwirrend = S.a.proto_verwirrend || "";
+    // Premium
+    d.premium_auswahl = S.sel.premium.join(", ");
+    FEATS.forEach(f => d["premium_" + f.id] = S.sel.premium.includes(f.id) ? 1 : 0);
+    d.premium_kaufen = S.a.premium_kaufen;
+    d.lunch_kontakt = ($("#kontakt").value || "").trim();
+    return d;
+  }
+  async function send(d){ await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d) }); }
+  function queue(d){ const q = load("flurfunk_queue") || []; q.push(d); store("flurfunk_queue", q); }
+  async function submit(){
+    const d = payload();
+    if (!ENDPOINT){ queue(d); $("#dankeText").textContent = "Testmodus: Es ist noch kein Speicherort eingerichtet, deine Antwort wurde nur auf diesem Gerät gespeichert."; return; }
+    try { await send(d); } catch(e){ queue(d); }
+  }
+  (async () => {
+    if (!ENDPOINT) return;
+    const q = load("flurfunk_queue") || []; if (!q.length) return;
+    const rest = []; for (const d of q){ try { await send(d); } catch(e){ rest.push(d); } }
+    store("flurfunk_queue", rest.length ? rest : undefined);
+  })();
+
+  if (!ENDPOINT) $("#cfgwarn").innerHTML = '<div class="warn"><b>Testmodus:</b> Im Code ist noch keine ENDPOINT-URL eingetragen. Antworten werden nicht gespeichert.</div>';
+})();
+</script>
+</body>
+</html>

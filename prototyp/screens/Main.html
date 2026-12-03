@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; position: relative; overflow: hidden; padding: 36px 0 0">
+  <div style="padding: 0 24px; display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 16px; color: #5B6778">Hallo, Lena</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Deine Matches</h1>
+      <span style="align-self: flex-start; margin-top: 2px; font-size: 13px; font-weight: 500; color: #022F40; background: #AAFCB8; border-radius: 10px; padding: 4px 10px">2 Treffen diese Woche</span>
+    </div>
+    <button aria-label="Profil" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #AAFCB8; color: #1A2233; font-family: inherit; font-weight: 600; font-size: 15px">LM</button>
+  </div>
+
+  <div style="display: flex; gap: 14px; padding: 22px 0 0 24px; overflow: hidden">
+    <a href="Profil.html" style="width: 250px; height: 226px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; background: #EAF0F7; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; justify-content: space-between">
+        <span style="width: 44px; height: 44px; border-radius: 22px; background: #022F40; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 4v2M12 3v3"></path></svg>
+        </span>
+        <span style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #022F40; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </span>
+      </div>
+      <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25">Lunch mit Jonas<br><span style="font-size: 13px; font-weight: 400; color: #4A5568">Ihr mögt beide Bouldern &amp; Podcasts</span></span>
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(2,47,64,0.08); border-radius: 10px; padding: 5px 14px 5px 5px; font-size: 14px; color: #4A5568">
+        <span style="width: 30px; height: 30px; border-radius: 15px; background: #AAFCB8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #1A2233">JK</span>Heute · 12:30
+      </span>
+    </a>
+    <a href="Profil.html" style="width: 250px; height: 226px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; background: #D6E9F6; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: #022F40; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 13h8M8 9h5M4 5h16v11H9l-5 4z"></path></svg>
+      </span>
+      <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25">Fachlich mit Sara<br><span style="font-size: 13px; font-weight: 400; color: #4A5568">Sara kennt sich mit KI-Tools aus</span></span>
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(2,47,64,0.08); border-radius: 10px; padding: 5px 14px 5px 5px; font-size: 14px; color: #4A5568">
+        <span style="width: 30px; height: 30px; border-radius: 15px; background: #EAF0F7; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #1A2233">SA</span>Do · 10:00
+      </span>
+    </a>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; padding: 24px 24px 0">
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">Mo<b style="font-size: 17px; font-weight: 500; color: #1A2233">30</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #FFFFFF; width: 44px; background: #022F40; border-radius: 10px; padding: 8px 0">Di<b style="font-size: 17px; font-weight: 500">1</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">Mi<b style="font-size: 17px; font-weight: 500; color: #1A2233">2</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">Do<b style="font-size: 17px; font-weight: 500; color: #1A2233">3</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">Fr<b style="font-size: 17px; font-weight: 500; color: #1A2233">4</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">Sa<b style="font-size: 17px; font-weight: 500; color: #1A2233">5</b></span>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #5B6778; width: 44px; padding: 8px 0">So<b style="font-size: 17px; font-weight: 500; color: #1A2233">6</b></span>
+  </div>
+
+  <div style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; gap: 12px; align-items: center">
+      <span style="width: 44px; font-size: 13px; color: #5B6778">10:00</span>
+      <a href="Zeit.html" style="flex-grow: 1; height: 46px; border-radius: 10px; border: 1px dashed #5B6778; display: flex; align-items: center; padding: 0 16px; font-size: 15px">Kaffee-Fenster · 3 frei</a>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <span style="width: 44px; font-size: 13px; color: #5B6778">12:30</span>
+      <a href="Treffen.html" style="flex-grow: 1; height: 56px; border-radius: 10px; background: #EAF0F7; display: flex; align-items: center; justify-content: space-between; padding: 0 7px 0 16px; font-size: 16px; font-weight: 500">Lunch mit Jonas<span style="width: 42px; height: 42px; border-radius: 21px; background: #AAFCB8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">JK</span></a>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <span style="width: 44px; font-size: 13px; color: #5B6778">17:30</span>
+      <a href="Communities.html" style="flex-grow: 1; height: 46px; border-radius: 10px; background: #D6E9F6; display: flex; align-items: center; padding: 0 16px; font-size: 15px">After-Work Glühwein · 14 dabei</a>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 20px; right: 20px; bottom: 22px; height: 64px; border-radius: 10px; background: #022F40; display: flex; justify-content: space-around; align-items: center">
+    <a href="Main.html" aria-label="Start" style="width: 48px; height: 48px; border-radius: 24px; background: #AAFCB8; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+    <a href="Match.html" aria-label="Zeit-Match" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></a>
+    <a href="Zeit.html" aria-label="Verfügbarkeit" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></a>
+    <a href="Chat.html" aria-label="Nachrichten" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></a>
+    <a href="Communities.html" aria-label="Communities" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"></path></svg></a>
+  </nav>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

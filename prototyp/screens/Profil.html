@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Profil Jonas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+  <a href="Main.html" aria-label="Zurück" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #022F40; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+  </a>
+
+  <div style="display: flex; align-items: center; gap: 16px">
+    <span style="width: 72px; height: 72px; border-radius: 36px; background: #AAFCB8; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; color: #022F40; flex-shrink: 0">JK</span>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Jonas Keller</h1>
+      <span style="font-size: 14px; color: #5B6778">Sales Manager · Vertrieb</span>
+      <span style="font-size: 13px; color: #5B6778">Seit 3 Monaten im Team · München</span>
+    </div>
+  </div>
+
+  <p style="margin: 0; font-size: 15px; line-height: 1.5; background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 14px 16px">„Neu in München und immer für einen guten Podcast-Tipp zu haben.“</p>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; font-weight: 600">Das habt ihr gemeinsam</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <span style="font-size: 13px; font-weight: 500; background: #AAFCB8; color: #022F40; border-radius: 10px; padding: 7px 12px">Bouldern</span>
+      <span style="font-size: 13px; font-weight: 500; background: #AAFCB8; color: #022F40; border-radius: 10px; padding: 7px 12px">Podcasts</span>
+      <span style="font-size: 13px; font-weight: 500; background: #AAFCB8; color: #022F40; border-radius: 10px; padding: 7px 12px">Mittags frei</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; font-weight: 600">Darin ist Jonas gut</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <span style="font-size: 13px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px 12px">Kundengespräche</span>
+      <span style="font-size: 13px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px 12px">Verhandeln</span>
+      <span style="font-size: 13px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px 12px">CRM</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; background: #D6E9F6; border-radius: 16px; padding: 12px 14px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"></path></svg>
+    <span style="font-size: 14px; line-height: 1.4">Jonas möchte mehr über <b>Social Media</b> erfahren – darin bist du gut.</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 10px; padding: 12px 14px; font-size: 14px">
+      <span><b style="font-weight: 600">Lunch</b> · Heute, 12:30–13:15</span><span style="color: #5B6778">Kantine EG</span>
+    </div>
+    <a href="Treffen.html" style="height: 54px; border-radius: 10px; background: #022F40; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center">Zusagen</a>
+    <a href="Zeit.html" style="height: 48px; border-radius: 10px; border: 1px solid #022F40; font-weight: 500; font-size: 15px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Andere Zeit vorschlagen</a>
+  </div>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

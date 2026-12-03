@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Zeit-Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+button{font-family:inherit;cursor:pointer;color:#022F40}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; position: relative; overflow: hidden; padding: 36px 24px 0; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 16px; color: #5B6778">Nur wer gleichzeitig frei ist</span>
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Zeit-Match</h1>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="5">
+      <button onClick="{{ k.pick }}" style="{{ k.style }}">{{ k.label }}</button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; color: #5B6778">Gemeinsame freie Zeit · heute</span>
+    <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+      <button onClick="{{ s.pick }}" style="{{ s.style }}">
+        <span style="font-size: 17px; font-weight: 600; width: 64px; text-align: left">{{ s.time }}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; text-align: left">
+          <span style="font-size: 15px; font-weight: 500">{{ s.people }}</span>
+          <span style="font-size: 13px; color: #4A5568">{{ s.place }}</span>
+        </span>
+        <span style="font-size: 13px; color: #4A5568">{{ s.dur }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="background: #EAF0F7; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="display: flex">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #AAFCB8; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; border: 2px solid #EAF0F7">JK</span>
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #F6F8FB; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; border: 2px solid #EAF0F7; margin-left: -10px">SA</span>
+      </div>
+      <span style="font-size: 14px; line-height: 1.4">Jonas (Vertrieb) &amp; Sara (IT) – gemeinsam: Bouldern, Podcasts</span>
+    </div>
+    <button style="height: 50px; border-radius: 10px; border: none; background: #022F40; color: #FFFFFF; font-weight: 500; font-size: 15px">Treffen vorschlagen</button>
+  </div>
+
+  <nav style="position: absolute; left: 20px; right: 20px; bottom: 22px; height: 64px; border-radius: 10px; background: #022F40; display: flex; justify-content: space-around; align-items: center">
+    <a href="Main.html" aria-label="Start" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+    <a href="Match.html" aria-label="Zeit-Match" style="width: 48px; height: 48px; border-radius: 24px; background: #AAFCB8; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></a>
+    <a href="Zeit.html" aria-label="Verfügbarkeit" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></a>
+    <a href="Chat.html" aria-label="Nachrichten" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></a>
+    <a href="Communities.html" aria-label="Communities" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"></path></svg></a>
+  </nav>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kind: 'lunch', slot: 1 }; }
+  renderVals() {
+    const kinds = [
+      { id: 'kaffee', label: 'Kaffee' },
+      { id: 'lunch', label: 'Lunch' },
+      { id: 'walk', label: 'Spaziergang' },
+      { id: 'sport', label: 'Sport' },
+      { id: 'fach', label: 'Fachlicher Austausch' }
+    ].map((k) => {
+      const on = this.state.kind === k.id;
+      return { ...k, pick: () => this.setState({ kind: k.id }),
+        style: 'height: 42px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 500; border: 1px solid #022F40; background: ' + (on ? '#022F40' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#022F40') };
+    });
+    const slots = [
+      { time: '10:00', people: '3 Kolleg:innen frei', place: 'Kaffeeküche 2. OG', dur: 'bis 10:15' },
+      { time: '12:30', people: '5 Kolleg:innen frei', place: 'Kantine', dur: 'bis 13:15' },
+      { time: '15:45', people: '2 Kolleg:innen frei', place: 'Runde ums Gebäude', dur: 'bis 16:05' }
+    ].map((s, i) => {
+      const on = this.state.slot === i;
+      return { ...s, pick: () => this.setState({ slot: i }),
+        style: 'display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 62px; border-radius: 10px; border: 1px solid ' + (on ? 'transparent' : '#DCE3EC') + '; background: ' + (on ? '#D6E9F6' : '#fff') };
+    });
+    return { kinds, slots };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

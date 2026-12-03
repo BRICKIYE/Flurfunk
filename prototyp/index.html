@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – App-Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/flurfunk.css">
+<style>
+body{background:var(--ff-hintergrund);color:var(--ff-text)}
+header{background:var(--ff-petrol);color:#fff;padding:40px clamp(20px,5vw,64px) 44px}
+header img{height:34px;display:block}
+header h1{margin:28px 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+header p{margin:0;color:var(--ff-text-auf-petrol);font-size:16px;max-width:620px;line-height:1.5}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--ff-mint);color:var(--ff-petrol);font-weight:600;text-decoration:none;border-radius:10px;padding:14px 20px}
+main{padding:36px clamp(20px,5vw,64px) 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:28px 22px}
+.card{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px}
+.card.wide{grid-column:1/-1}
+.thumb{position:relative;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(2,47,64,.12);border:1px solid var(--ff-rahmen)}
+.thumb.phone{width:195px;height:422px}
+.thumb.page{width:min(100%,640px);aspect-ratio:1280/880;border-radius:12px}
+.thumb iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0}
+.thumb.phone iframe{width:390px;height:844px;transform:scale(.5)}
+.thumb.page iframe{width:1280px;height:880px;transform:scale(.5)}
+.card:hover .thumb{outline:2px solid var(--ff-petrol);outline-offset:3px}
+.num{font-size:12px;color:var(--ff-text-sekundaer);font-weight:600;letter-spacing:.08em}
+.t{font-size:15px;font-weight:600;margin-top:-6px}
+footer{padding:0 clamp(20px,5vw,64px) 40px;color:var(--ff-text-sekundaer);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo-mint.png" alt="flurfunk">
+  <h1>App-Mockup – alle Screens</h1>
+  <p>Klickbarer Prototyp der Mitarbeiter-App Flurfunk. Jeder Screen lässt sich einzeln öffnen; im Prototyp führen Buttons und Navigation von Screen zu Screen.</p>
+  <a class="cta" href="screens/Splash.html">Prototyp starten
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</header>
+<main><div class="grid">
+<a class="card" href="screens/Splash.html"><div class="thumb phone"><iframe src="screens/Splash.html#thumb" title="Startbildschirm" loading="lazy" tabindex="-1"></iframe></div><span class="num">01</span><span class="t">Startbildschirm</span></a>
+<a class="card" href="screens/Login.html"><div class="thumb phone"><iframe src="screens/Login.html#thumb" title="Anmeldung" loading="lazy" tabindex="-1"></iframe></div><span class="num">02</span><span class="t">Anmeldung</span></a>
+<a class="card" href="screens/Steckbrief1.html"><div class="thumb phone"><iframe src="screens/Steckbrief1.html#thumb" title="Steckbrief 1 – Über dich" loading="lazy" tabindex="-1"></iframe></div><span class="num">03</span><span class="t">Steckbrief 1 – Über dich</span></a>
+<a class="card" href="screens/Steckbrief2.html"><div class="thumb phone"><iframe src="screens/Steckbrief2.html#thumb" title="Steckbrief 2 – Themen" loading="lazy" tabindex="-1"></iframe></div><span class="num">04</span><span class="t">Steckbrief 2 – Themen</span></a>
+<a class="card" href="screens/Steckbrief3.html"><div class="thumb phone"><iframe src="screens/Steckbrief3.html#thumb" title="Steckbrief 3 – Vorlieben" loading="lazy" tabindex="-1"></iframe></div><span class="num">05</span><span class="t">Steckbrief 3 – Vorlieben</span></a>
+<a class="card" href="screens/Zeit.html"><div class="thumb phone"><iframe src="screens/Zeit.html#thumb" title="Verfügbare Zeit" loading="lazy" tabindex="-1"></iframe></div><span class="num">06</span><span class="t">Verfügbare Zeit</span></a>
+<a class="card" href="screens/Main.html"><div class="thumb phone"><iframe src="screens/Main.html#thumb" title="Start" loading="lazy" tabindex="-1"></iframe></div><span class="num">07</span><span class="t">Start</span></a>
+<a class="card" href="screens/Profil.html"><div class="thumb phone"><iframe src="screens/Profil.html#thumb" title="Profil eines Matches" loading="lazy" tabindex="-1"></iframe></div><span class="num">08</span><span class="t">Profil eines Matches</span></a>
+<a class="card" href="screens/Treffen.html"><div class="thumb phone"><iframe src="screens/Treffen.html#thumb" title="Treffen bestätigt" loading="lazy" tabindex="-1"></iframe></div><span class="num">09</span><span class="t">Treffen bestätigt</span></a>
+<a class="card" href="screens/Chat.html"><div class="thumb phone"><iframe src="screens/Chat.html#thumb" title="Chat" loading="lazy" tabindex="-1"></iframe></div><span class="num">10</span><span class="t">Chat</span></a>
+<a class="card" href="screens/Feedback.html"><div class="thumb phone"><iframe src="screens/Feedback.html#thumb" title="Feedback nach dem Treffen" loading="lazy" tabindex="-1"></iframe></div><span class="num">11</span><span class="t">Feedback nach dem Treffen</span></a>
+<a class="card" href="screens/Match.html"><div class="thumb phone"><iframe src="screens/Match.html#thumb" title="Zeit-Match" loading="lazy" tabindex="-1"></iframe></div><span class="num">12</span><span class="t">Zeit-Match</span></a>
+<a class="card" href="screens/Communities.html"><div class="thumb phone"><iframe src="screens/Communities.html#thumb" title="Communities &amp; Events" loading="lazy" tabindex="-1"></iframe></div><span class="num">13</span><span class="t">Communities &amp; Events</span></a>
+<a class="card wide" href="screens/Dashboard.html"><div class="thumb page"><iframe src="screens/Dashboard.html" title="HR-Dashboard (Web, für die Personalabteilung)" loading="lazy" tabindex="-1"></iframe></div><span class="num">14</span><span class="t">HR-Dashboard (Web, für die Personalabteilung)</span></a>
+</div></main>
+<footer>Flurfunk · Mockup · Schrift Inter (Google Fonts) · Beispieldaten</footer>
+</body>
+</html>

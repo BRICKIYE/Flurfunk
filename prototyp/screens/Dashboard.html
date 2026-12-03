@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – HR-Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-page">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="min-height: 100vh; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 0 220px; max-width: 260px; box-sizing: border-box; background: #022F40; color: #FFFFFF; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">
+    <img src="../assets/logo-mint.png" alt="flurfunk" style="width: 130px; height: auto">
+    <div style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #C9DCE2">Unternehmen<b style="font-size: 15px; font-weight: 600; color: #FFFFFF">Musterfirma GmbH</b></div>
+    <nav style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="color: #022F40; background: #AAFCB8; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600">Übersicht</a>
+      <a href="#" style="color: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 14px">Abteilungen</a>
+      <a href="#" style="color: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 14px">Onboarding</a>
+      <a href="#" style="color: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 14px">Events &amp; Communities</a>
+      <a href="#" style="color: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 14px">Lizenzen</a>
+      <a href="#" style="color: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 14px">Einstellungen</a>
+    </nav>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #C9DCE2">Nur anonyme Auswertungen ab 5 Personen pro Gruppe. Keine Einzelprofile, keine Gesprächsinhalte.</p>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 36px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Übersicht</h1>
+        <span style="font-size: 14px; color: #5B6778">November 2026 · Beispieldaten für das Mockup</span>
+      </div>
+      <button style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #022F40; background: #FFFFFF; color: #022F40; font-family: inherit; font-size: 14px; font-weight: 500">Bericht exportieren</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+      <div style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; color: #5B6778">Aktive Nutzer:innen</span>
+        <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">412 <span style="font-size: 15px; font-weight: 500; color: #5B6778">von 540</span></span>
+        <span style="font-size: 13px; color: #1E7B4A; font-weight: 500">76 % · +6 % zum Vormonat</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; color: #5B6778">Treffen im Monat</span>
+        <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">318</span>
+        <span style="font-size: 13px; color: #1E7B4A; font-weight: 500">+41 zum Vormonat</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; color: #5B6778">Abteilungsübergreifend</span>
+        <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">71 %</span>
+        <span style="font-size: 13px; color: #5B6778">der Treffen</span>
+      </div>
+      <div style="background: #AAFCB8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; color: #022F40">
+        <span style="font-size: 13px">Neue Mitarbeitende vernetzt</span>
+        <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">23 / 25</span>
+        <span style="font-size: 13px">mind. 3 Treffen im ersten Monat</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px">
+      <section style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Treffen pro Woche</h2>
+        <div style="display: flex; align-items: flex-end; gap: 10px; height: 180px; border-bottom: 1px solid #DCE3EC">
+          <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+              <span style="font-size: 12px; color: #4A5568">{{ w.v }}</span>
+              <span style="{{ w.bar }}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+            <span style="flex: 1; text-align: center; font-size: 12px; color: #5B6778">{{ w.label }}</span>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Vernetzung zwischen Abteilungen</h2>
+        <div style="display: grid; grid-template-columns: 90px repeat(5, minmax(0, 1fr)); gap: 4px; font-size: 12px">
+          <span></span>
+          <sc-for list="{{ depts }}" as="d" hint-placeholder-count="5"><span style="text-align: center; color: #5B6778">{{ d.short }}</span></sc-for>
+          <sc-for list="{{ matrix }}" as="cell" hint-placeholder-count="30">
+            <span style="{{ cell.style }}">{{ cell.text }}</span>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: #5B6778">Anzahl Treffen im November · dunkler = mehr Austausch</span>
+      </section>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Beliebteste Formate</h2>
+      <sc-for list="{{ formats }}" as="f" hint-placeholder-count="5">
+        <div style="display: grid; grid-template-columns: 170px 1fr 48px; align-items: center; gap: 12px; font-size: 14px">
+          <span>{{ f.label }}</span>
+          <span style="height: 10px; border-radius: 5px; background: #EAF0F7; overflow: hidden; display: block"><span style="{{ f.bar }}"></span></span>
+          <span style="text-align: right; color: #4A5568">{{ f.pct }}</span>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const wv = [42, 55, 61, 58, 70, 76, 81, 88];
+    const max = 100;
+    const weeks = wv.map((v, i) => ({ v, label: 'KW ' + (41 + i),
+      bar: 'display: block; width: 100%; max-width: 36px; border-radius: 6px 6px 0 0; height: ' + Math.round(v / max * 140) + 'px; background: ' + (i === wv.length - 1 ? '#022F40' : '#9FB7C2') }));
+    const depts = [
+      { short: 'MKT', name: 'Marketing' }, { short: 'VTR', name: 'Vertrieb' }, { short: 'IT', name: 'IT' },
+      { short: 'HR', name: 'HR' }, { short: 'FIN', name: 'Finanzen' }
+    ];
+    const m = [
+      [0, 24, 18, 9, 6],
+      [24, 0, 14, 7, 11],
+      [18, 14, 0, 5, 8],
+      [9, 7, 5, 0, 4],
+      [6, 11, 8, 4, 0]
+    ];
+    const matrix = [];
+    depts.forEach((d, r) => {
+      matrix.push({ text: d.name, style: 'display: flex; align-items: center; color: #4A5568' });
+      m[r].forEach((v, c) => {
+        if (r === c) { matrix.push({ text: '–', style: 'height: 36px; border-radius: 6px; background: #F6F8FB; color: #94A3B8; display: flex; align-items: center; justify-content: center' }); return; }
+        const t = v / 24;
+        const dark = t > 0.55;
+        const bg = dark ? 'rgba(2,47,64,' + (0.35 + t * 0.65).toFixed(2) + ')' : 'rgba(2,47,64,' + (0.06 + t * 0.35).toFixed(2) + ')';
+        matrix.push({ text: String(v), style: 'height: 36px; border-radius: 6px; background: ' + bg + '; color: ' + (dark ? '#FFFFFF' : '#1A2233') + '; display: flex; align-items: center; justify-content: center; font-weight: 500' });
+      });
+    });
+    const formats = [['Lunch', 38], ['Kaffee', 24], ['Fachlicher Austausch', 17], ['After-Work', 12], ['Sport & Wochenende', 9]]
+      .map(([label, p]) => ({ label, pct: p + ' %', bar: 'display: block; height: 100%; border-radius: 5px; background: #022F40; width: ' + Math.round(p / 38 * 100) + '%' }));
+    return { weeks, depts, matrix, formats };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

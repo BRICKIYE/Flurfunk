@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Steckbrief 2: Themen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+button{font-family:inherit;cursor:pointer;color:#022F40}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a href="Steckbrief1.html" aria-label="Zurück" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #022F40; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+      <span style="height: 4px; border-radius: 2px; background: #DCE3EC"></span>
+      <span style="height: 4px; border-radius: 2px; background: #DCE3EC"></span>
+      </div>
+    <span style="font-size: 13px; color: #5B6778">2 / 4</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 16px; color: #5B6778">Wähle jeweils bis zu 3</span>
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Deine Themen</h1>
+  </div>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 16px; font-weight: 500">{{ g.title }}</span>
+        <span style="font-size: 12px; color: #5B6778">{{ g.count }}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+        </sc-for>
+        <button style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px dashed #5B6778; background: transparent; color: #1A2233; font-size: 13px; font-weight: 500">+ Eigenes</button>
+      </div>
+    </div>
+  </sc-for>
+
+  <a href="Steckbrief3.html" style="margin-top: auto; height: 56px; border-radius: 10px; background: #022F40; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center">Weiter</a>
+  <a href="Main.html" style="margin-top: -8px; align-self: center; font-size: 14px; color: #5B6778; padding: 4px 8px">Später ausfüllen</a>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: { gut: ['Social Media', 'Präsentieren'], lernen: ['KI-Tools'], hobby: ['Bouldern', 'Kochen', 'Podcasts'] } };
+  }
+  renderVals() {
+    const defs = [
+      { id: 'gut', title: 'Darin bin ich gut', opts: ['Social Media', 'Präsentieren', 'Excel', 'Videoschnitt'] },
+      { id: 'lernen', title: 'Darüber möchte ich mehr erfahren', opts: ['KI-Tools', 'Führung', 'Datenanalyse', 'Vertrieb'] },
+      { id: 'hobby', title: 'Meine Hobbys & Interessen', opts: ['Bouldern', 'Kochen', 'Podcasts', 'Laufen', 'Reisen'] }
+    ];
+    const groups = defs.map((d) => {
+      const cur = this.state.sel[d.id];
+      return {
+        title: d.title,
+        count: cur.length + ' / 3',
+        chips: d.opts.map((o) => {
+          const on = cur.includes(o);
+          return {
+            label: o,
+            pick: () => {
+              const next = on ? cur.filter((x) => x !== o) : (cur.length < 3 ? cur.concat(o) : cur);
+              this.setState({ sel: { ...this.state.sel, [d.id]: next } });
+            },
+            style: 'height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 500; border: 1px solid ' + (on ? '#022F40' : '#CBD5E1') + '; background: ' + (on ? '#022F40' : '#fff') + '; color: ' + (on ? '#FFFFFF' : '#022F40')
+          };
+        })
+      };
+    });
+    return { groups };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>

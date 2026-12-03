@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flurfunk – Verfügbare Zeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#022F40;text-decoration:none}a:hover{color:#5B6778}
+button{font-family:inherit;cursor:pointer;color:#022F40}
+</style>
+<link rel="stylesheet" href="../css/flurfunk.css">
+</head>
+<body class="ff-phone">
+<div id="app" class="ff-frame"></div>
+
+<template id="screen">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F8FB; font-family: 'Inter', sans-serif; color: #1A2233; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a href="Steckbrief3.html" aria-label="Zurück" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #022F40; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+      <span style="height: 4px; border-radius: 2px; background: #022F40"></span>
+    </div>
+    <span style="font-size: 13px; color: #5B6778">4 / 4</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 16px; color: #5B6778">Zum Schluss: wann bist du frei?</span>
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">Deine Zeit</h1>
+  </div>
+
+  <div style="display: flex; justify-content: space-between">
+    <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+      <button onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="{{ d.style }}"><span style="font-size: 13px">{{ d.short }}</span><b style="font-size: 15px; font-weight: 500">{{ d.n }}</b></button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 15px; font-weight: 500">Halbstündig antippen</span>
+      <span style="font-size: 13px; color: #5B6778">{{ dayName }}</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ slots }}" as="s" hint-placeholder-count="24">
+        <button onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background: #D6E9F6; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 13px; color: #4A5568">Frei am {{ dayName }}</span>
+    <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">{{ summary }}</span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="flex-grow: 1; font-size: 14px; line-height: 1.35; color: #4A5568">Kalender verbinden – Termine blockieren automatisch</span>
+    <button onClick="{{ toggleCal }}" aria-label="Kalender verbinden" style="{{ calStyle }}"><span style="width: 26px; height: 26px; border-radius: 13px; background: #fff; display: block"></span></button>
+  </div>
+
+  <a href="Main.html" style="margin-top: auto; height: 56px; border-radius: 10px; background: #022F40; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center">Fertig – los geht’s</a>
+  <a href="Main.html" style="margin-top: -8px; align-self: center; font-size: 14px; color: #5B6778; padding: 4px 8px">Später ausfüllen</a>
+</div>
+</template>
+
+<script src="../js/flurfunk-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const on = {};
+    const add = (d, from, to) => { for (let i = from; i < to; i++) on[d + '-' + i] = true; };
+    add(0, 4, 5); add(0, 9, 11);
+    add(1, 4, 5); add(1, 8, 11); add(1, 18, 20);
+    add(2, 14, 16);
+    add(3, 4, 5); add(3, 9, 11);
+    add(4, 8, 12); add(5, 4, 8);
+    this.state = { day: 1, cal: true, on };
+  }
+  renderVals() {
+    const dd = [['Mo', 30, 'Montag'], ['Di', 1, 'Dienstag'], ['Mi', 2, 'Mittwoch'], ['Do', 3, 'Donnerstag'], ['Fr', 4, 'Freitag'], ['Sa', 5, 'Samstag'], ['So', 6, 'Sonntag']];
+    const day = this.state.day;
+    const N = 25;
+    const t = (i) => { const m = 8 * 60 + i * 30; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+    const days = dd.map(([short, n], i) => {
+      const sel = i === day;
+      let has = false;
+      for (let k = 0; k < N; k++) if (this.state.on[i + '-' + k]) has = true;
+      return { short, n, aria: short + ' ' + n,
+        pick: () => this.setState({ day: i }),
+        style: 'width: 44px; height: 58px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid ' + (sel ? '#022F40' : (has ? '#AAFCB8' : '#DCE3EC')) + '; background: ' + (sel ? '#022F40' : 'transparent') + '; color: ' + (sel ? '#FFFFFF' : '#022F40') };
+    });
+    const slots = [];
+    for (let k = 0; k < N; k++) {
+      const key = day + '-' + k;
+      const on = !!this.state.on[key];
+      slots.push({ label: t(k), pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ on: { ...this.state.on, [key]: !on } }),
+        style: 'height: 36px; border-radius: 10px; font-size: 14px; font-weight: ' + (on ? '600' : '400') + '; border: 1px solid ' + (on ? '#022F40' : '#DCE3EC') + '; background: ' + (on ? '#022F40' : '#fff') + '; color: ' + (on ? '#FFFFFF' : '#022F40') });
+    }
+    const ranges = [];
+    let start = -1;
+    for (let k = 0; k <= N; k++) {
+      const on = k < N && this.state.on[day + '-' + k];
+      if (on && start < 0) start = k;
+      if (!on && start >= 0) { ranges.push(t(start) + '–' + t(k)); start = -1; }
+    }
+    const cal = this.state.cal;
+    return { days, slots,
+      dayName: dd[day][2],
+      summary: ranges.length ? ranges.join(' · ') : 'Noch keine Zeit gewählt',
+      toggleCal: () => this.setState({ cal: !cal }),
+      calStyle: 'width: 52px; height: 32px; border-radius: 10px; border: none; padding: 3px; flex-shrink: 0; display: flex; justify-content: ' + (cal ? 'flex-end' : 'flex-start') + '; background: ' + (cal ? '#022F40' : '#CBD5E1')
+    };
+  }
+}
+Flurfunk.mount(Component);
+</script>
+</body>
+</html>
