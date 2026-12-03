@@ -233,18 +233,19 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
     // 4 Prototyp
     {
-      const TN = ["Lunch zusagen","Zeit-Match finden","Event finden","Feedback geben"];
+      const TN = ["Lunch zusagen","Zeit-Match finden","Communities finden","Feedback geben"];
       const p = MA.filter(r => r.aufgabe1_status), n = p.length;
       const rows = TN.map((t, i) => {
         const s = p.map(r => r[`aufgabe${i+1}_status`]);
         const ok = s.filter(x => x === "geschafft").length, self = s.filter(x => x === "selbst_geschafft").length, give = s.filter(x => x === "aufgegeben").length;
-        return [t, pct(ok, n) + " %", pct(self, n) + " %", pct(give, n) + " %", f1(avg(p.map(r => r[`aufgabe${i+1}_sekunden`]))) + " s", f1(avg(p.map(r => r[`aufgabe${i+1}_klicks`])))];
+        const tip = p.filter(r => r[`aufgabe${i+1}_tipp`] === "ja").length;
+        return [t, pct(ok, n) + " %", pct(self, n) + " %", pct(give, n) + " %", pct(tip, n) + " %", f1(avg(p.map(r => r[`aufgabe${i+1}_sekunden`]))) + " s", f1(avg(p.map(r => r[`aufgabe${i+1}_klicks`])))];
       });
       const okAll = n ? TN.reduce((s, _, i) => s + p.filter(r => r[`aufgabe${i+1}_status`] === "geschafft").length, 0) / (n * TN.length) * 100 : 0;
       const c = card(g, "Prototyp-Test", "Klickbarer Prototyp · 4 Aufgaben", "Richtwert: ≥ 80 % der Aufgaben werden gelöst, Ø Bedienung ≥ 4 von 5", verdict(n, 8, okAll >= 80 && (avg(p.map(r => r.proto_bedienung)) || 0) >= 4), true);
       const d = el("div", "duo"); stat(d, f1(avg(p.map(r => r.proto_bedienung))) + " / 5", "Ø Bedienung"); stat(d, f1(avg(p.map(r => r.proto_design))) + " / 5", "Ø Design"); c.appendChild(d);
       c.appendChild(el("h3", null, "Aufgaben"));
-      table(c, ["Aufgabe","Gefunden","Selbst gemeldet","Aufgegeben","Ø Zeit","Ø Klicks"], rows);
+      table(c, ["Aufgabe","Gefunden","Selbst gemeldet","Aufgegeben","Tipp genutzt","Ø Zeit","Ø Klicks"], rows);
       c.appendChild(el("h3", null, "Am nützlichsten")); bars(c, countBy(p, "proto_nuetzlich", true), n);
       c.appendChild(el("h3", null, "Was war verwirrend oder hat gefehlt?")); quotes(c, p.map(r => r.proto_verwirrend));
     }
