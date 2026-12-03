@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Flurfunk Auswertung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Gleiche URL wie in index.html */
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbwdA_NSt_rVpWHzClRHf3W-yabOZrJOYBvjGaoI4KzQJyJhWls18Vb6fWy4JUh_KLmV/exec";
+</script>
+<style>
+:root{--navy:#022F40;--navy2:#0B3D50;--mint:#AAFCB8;--bg:#F6F8FB;--white:#fff;--blue:#D6E9F6;--blue2:#EAF0F7;--ink:#1A2233;--muted:#5B6778;--line:#DCE3EC;--green:#1E7B4A;--red:#B3261E;--amber:#8A5A00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff;padding:20px 16px}
+.hin{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:28px}
+header h1{font-size:18px;font-weight:600;color:#C9DCE2;flex:1}
+.hbtn{background:var(--mint);color:var(--navy);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.hbtn.ghost{background:transparent;color:#fff;border:1px solid #4E7484}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.login h2{font-size:22px;margin-bottom:8px}
+.login p{color:var(--muted);margin-bottom:14px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.go{width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;cursor:pointer}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin-top:6px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi.hl{background:var(--mint);border-color:var(--mint)}
+.kpi small{color:var(--muted);font-size:13px}
+.kpi.hl small{color:var(--navy)}
+.kpi b{display:block;font-size:30px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.wide{grid-column:1/-1}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.ch h2{font-size:17px;font-weight:700}
+.owner{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.crit{font-size:13px;color:var(--muted);background:var(--blue2);border-radius:10px;padding:8px 10px;margin:8px 0 14px}
+.badge{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.badge.ok{background:#D9F7E1;color:var(--green)}
+.badge.no{background:#FBE0DD;color:var(--red)}
+.badge.pv{background:#FFF0CC;color:var(--amber)}
+.badge.na{background:var(--blue2);color:var(--muted)}
+h3{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 8px}
+.bar{display:grid;grid-template-columns:minmax(110px,38%) 1fr 64px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar .tr{height:10px;background:var(--blue2);border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.bar.mint .tr i{background:#46C66A}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.lbl{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--blue2);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.quotes{list-style:none}
+.quotes li{background:var(--blue2);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+.empty{color:var(--muted);font-style:italic;font-size:14px}
+.scroll{overflow-x:auto}
+.raw table{font-size:12px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <img src="prototyp/assets/logo-mint.png" alt="flurfunk">
+  <h1>Auswertung der Studie</h1>
+  <button class="hbtn ghost" id="csv" hidden>CSV herunterladen</button>
+  <button class="hbtn" id="reload" hidden>Aktualisieren</button>
+</div></header>
+
+<main id="main">
+  <div class="login" id="login">
+    <h2>Dashboard</h2>
+    <p>Gib das Dashboard-Passwort ein. Es wird nur auf diesem Gerät gespeichert.</p>
+    <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password">
+    <button class="go" id="loginBtn">Öffnen</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+  <div id="out"></div>
+</main>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const get = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+  const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
+  let ROWS = [];
+
+  async function load(key){
+    if (!ENDPOINT) throw new Error("Im Code ist noch keine ENDPOINT-URL eingetragen.");
+    const r = await fetch(ENDPOINT + "?key=" + encodeURIComponent(key));
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Fehler beim Laden");
+    return j.rows || [];
+  }
+  async function start(key){
+    $("#loginErr").textContent = "";
+    $("#loginBtn").textContent = "Lädt …";
+    try {
+      ROWS = await load(key);
+      set("ff_key", key);
+      $("#login").hidden = true; $("#csv").hidden = false; $("#reload").hidden = false;
+      render();
+    } catch(e){
+      $("#login").hidden = false; $("#loginErr").textContent = e.message; set("ff_key", null);
+    }
+    $("#loginBtn").textContent = "Öffnen";
+  }
+  $("#loginBtn").onclick = () => start($("#pw").value.trim());
+  $("#pw").onkeydown = e => { if (e.key === "Enter") start($("#pw").value.trim()); };
+  $("#reload").onclick = () => start(get("ff_key"));
+  setInterval(() => { if (get("ff_key") && $("#login").hidden) start(get("ff_key")); }, 120000);
+  if (get("ff_key")) start(get("ff_key"));
+
+  /* ---------- Hilfen ---------- */
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; };
+  const avg = arr => { const v = arr.map(num).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  const f1 = x => x == null ? "–" : x.toFixed(1).replace(".", ",");
+  const countBy = (rows, key, split) => {
+    const m = new Map();
+    rows.forEach(r => { const v = r[key]; if (!v) return; (split ? String(v).split(", ") : [v]).forEach(x => { if (x) m.set(x, (m.get(x) || 0) + 1); }); });
+    return m;
+  };
+  function card(host, title, owner, crit, verdict, wide){
+    const c = el("div", "card" + (wide ? " wide" : ""));
+    const h = el("div", "ch"); h.appendChild(el("h2", null, title));
+    if (verdict) h.appendChild(el("span", "badge " + verdict[0], verdict[1]));
+    c.appendChild(h);
+    if (owner) c.appendChild(el("div", "owner", owner));
+    if (crit) c.appendChild(el("div", "crit", "Kriterium: " + crit));
+    host.appendChild(c); return c;
+  }
+  function bars(host, entries, total, cls, order){
+    let list = [...entries];
+    if (order) list.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])); else list.sort((a, b) => b[1] - a[1]);
+    if (!list.length){ host.appendChild(el("div", "empty", "Noch keine Antworten")); return; }
+    list.forEach(([k, v]) => {
+      const b = el("div", "bar" + (cls ? " " + cls : ""));
+      const tr = el("div", "tr"), i = el("i"); i.style.width = pct(v, total) + "%"; tr.appendChild(i);
+      b.append(el("span", null, k), tr, el("span", "v", v + " · " + pct(v, total) + " %"));
+      host.appendChild(b);
+    });
+  }
+  function quotes(host, list){
+    const l = list.filter(Boolean);
+    if (!l.length){ host.appendChild(el("div", "empty", "Noch keine Kommentare")); return; }
+    const ul = el("ul", "quotes"); l.slice().reverse().forEach(q => ul.appendChild(el("li", null, q))); host.appendChild(ul);
+  }
+  function verdict(n, min, ok, pivot){
+    if (!n) return ["na", "Noch keine Daten"];
+    const pre = n < min ? " (vorläufig, n=" + n + ")" : "";
+    if (pivot) return ["pv", "Pivot nötig" + pre];
+    return ok ? ["ok", "Bestätigt" + pre] : ["no", "Nicht bestätigt" + pre];
+  }
+  function stat(host, val, lbl){ const d = el("div"); d.append(el("div", "big", val), el("div", "lbl", lbl)); host.appendChild(d); }
+  function table(host, head, rows){
+    if (!rows.length){ host.appendChild(el("div", "empty", "Noch keine Einträge")); return; }
+    const w = el("div", "scroll"), t = el("table"), tr = el("tr");
+    head.forEach(h => tr.appendChild(el("th", null, h))); t.appendChild(tr);
+    rows.forEach(r => { const x = el("tr"); r.forEach((v, i) => { const td = el("td", typeof v === "number" ? "n" : null, v); x.appendChild(td); }); t.appendChild(x); });
+    w.appendChild(t); host.appendChild(w);
+  }
+
+  /* ---------- Rendern ---------- */
+  function render(){
+    const out = $("#out"); out.innerHTML = "";
+    const MA = ROWS.filter(r => r.rolle_befragte !== "HR"), HR = ROWS.filter(r => r.rolle_befragte === "HR");
+    const last = ROWS.length ? new Date(ROWS[ROWS.length - 1].zeitstempel) : null;
+    out.appendChild(el("div", "meta", "Stand: " + new Date().toLocaleString("de-DE") + (last && !isNaN(last) ? " · letzte Antwort: " + last.toLocaleString("de-DE") : "")));
+
+    const k = el("div", "kpis");
+    const kpi = (lbl, v, hl) => { const d = el("div", "kpi" + (hl ? " hl" : "")); d.append(el("small", null, lbl), el("b", null, String(v))); k.appendChild(d); };
+    kpi("Teilnahmen gesamt", ROWS.length, true);
+    kpi("Mitarbeitende", MA.length);
+    kpi("HR / Personal", HR.length);
+    kpi("Anmeldungen echter Lunch", MA.filter(r => r.lunch_kontakt).length);
+    kpi("HR: Testmonat „Ja“", HR.filter(r => r.hr_testmonat === "Ja").length);
+    out.appendChild(k);
+
+    const g = el("div", "grid"); out.appendChild(g);
+    const YES = ["Ja, auf jeden Fall", "Eher ja"], USE = ["Ja, auf jeden Fall", "Eher ja", "Eher nein", "Nein"];
+
+    // 1 Kalender & Datenschutz
+    {
+      const n = MA.filter(r => r.vorher && r.nachher).length;
+      const v = pct(MA.filter(r => YES.includes(r.vorher)).length, MA.length);
+      const nn = pct(MA.filter(r => YES.includes(r.nachher)).length, MA.length);
+      const c = card(g, "Kalender und Datenschutz", "Test Card · Michelle", "nach der Datenschutz-Übersicht ≥ 70 % Zustimmung und mehr als vorher", verdict(n, 10, nn >= 70 && nn > v));
+      const d = el("div", "duo"); stat(d, v + " %", "Zustimmung vorher"); stat(d, nn + " %", "Zustimmung nachher"); c.appendChild(d);
+      c.appendChild(el("h3", null, "Vorher")); bars(c, countBy(MA, "vorher"), MA.length, null, USE);
+      c.appendChild(el("h3", null, "Nachher")); bars(c, countBy(MA, "nachher"), MA.length, "mint", USE);
+    }
+
+    // 2 Datenfreigabe
+    {
+      const ZL = {sync:"Kalender verbinden", manuell:"Selbst eintragen", nach_match:"Erst nach Match", gar_nicht:"Gar nicht"};
+      const z = MA.filter(r => r.zeit_option), n = z.length;
+      const okN = z.filter(r => r.zeit_option === "sync" || r.zeit_option === "manuell").length;
+      const badN = n - okN;
+      const c = card(g, "Datenfreigabe im Steckbrief", "Test Card · Jennifer", "≥ 60 % wählen Kalender oder selbst eintragen · Pivot, wenn „nach Match“ + „gar nicht“ > 50 %", verdict(n, 20, pct(okN, n) >= 60, pct(badN, n) > 50));
+      const m = new Map(); [...countBy(z, "zeit_option")].forEach(([k, v]) => m.set(ZL[k] || k, v));
+      bars(c, m, n, null, Object.values(ZL));
+      c.appendChild(el("h3", null, "Sichtbarkeit je Angabe"));
+      const F = [["vorname","Vorname"],["rolle","Rolle"],["abteilung","Abteilung"],["standort","Standort"],["branche","Branche"],["satz","Ein Satz"],["gut","Darin gut"],["lernen","Mehr erfahren"],["hobbys","Hobbys"],["wen","Wen kennenlernen"],["gruppe","Zu zweit/Gruppe"],["formate","Formate"]];
+      table(c, ["Angabe","Sichtbar","Privat","Leer gelassen"], F.map(([id, l]) => {
+        const leer = MA.filter(r => !r[id]).length;
+        const filled = MA.filter(r => r[id]);
+        return [l, pct(filled.filter(r => r["sichtbar_" + id] !== "privat").length, MA.length) + " %", pct(filled.filter(r => r["sichtbar_" + id] === "privat").length, MA.length) + " %", pct(leer, MA.length) + " %"];
+      }));
+      c.appendChild(el("h3", null, "Gründe gegen Zeitfreigabe")); quotes(c, MA.map(r => r.zeit_grund));
+    }
+
+    // 3 Blind-Vergleich
+    {
+      const b = MA.filter(r => r.blind_wahl), n = b.length;
+      const share = pct(b.filter(r => r.blind_wahl_ist_matching === "ja").length, n);
+      const am = avg(b.map(r => r.blind_bewertung_matching)), az = avg(b.map(r => r.blind_bewertung_zufall));
+      const c = card(g, "Blind-Vergleich Steckbrief-Matching", "Test Card · Julia", "≥ 70 % wählen die Matching-Gruppe und bewerten sie im Schnitt ≥ 2 Punkte besser", verdict(n, 20, share >= 70 && am != null && am - az >= 2));
+      const d = el("div", "duo"); stat(d, share + " %", "wählen die Matching-Gruppe"); stat(d, am == null ? "–" : "+" + f1(am - az), "Punkte Unterschied (1–10)"); c.appendChild(d);
+      c.appendChild(el("h3", null, "Ø Bewertung"));
+      const m = new Map([["Matching-Gruppe", am || 0], ["Zufallsgruppe", az || 0]]);
+      [...m].forEach(([k, v]) => { const x = el("div", "bar" + (k.startsWith("M") ? " mint" : "")); const tr = el("div", "tr"), i = el("i"); i.style.width = (v * 10) + "%"; tr.appendChild(i); x.append(el("span", null, k), tr, el("span", "v", f1(v))); c.appendChild(x); });
+    }
+
+    // 4 Prototyp
+    {
+      const TN = ["Lunch zusagen","Zeit-Match finden","Event finden","Feedback geben"];
+      const p = MA.filter(r => r.aufgabe1_status), n = p.length;
+      const rows = TN.map((t, i) => {
+        const s = p.map(r => r[`aufgabe${i+1}_status`]);
+        const ok = s.filter(x => x === "geschafft").length, self = s.filter(x => x === "selbst_geschafft").length, give = s.filter(x => x === "aufgegeben").length;
+        return [t, pct(ok, n) + " %", pct(self, n) + " %", pct(give, n) + " %", f1(avg(p.map(r => r[`aufgabe${i+1}_sekunden`]))) + " s", f1(avg(p.map(r => r[`aufgabe${i+1}_klicks`])))];
+      });
+      const okAll = n ? TN.reduce((s, _, i) => s + p.filter(r => r[`aufgabe${i+1}_status`] === "geschafft").length, 0) / (n * TN.length) * 100 : 0;
+      const c = card(g, "Prototyp-Test", "Klickbarer Prototyp · 4 Aufgaben", "Richtwert: ≥ 80 % der Aufgaben werden gelöst, Ø Bedienung ≥ 4 von 5", verdict(n, 8, okAll >= 80 && (avg(p.map(r => r.proto_bedienung)) || 0) >= 4), true);
+      const d = el("div", "duo"); stat(d, f1(avg(p.map(r => r.proto_bedienung))) + " / 5", "Ø Bedienung"); stat(d, f1(avg(p.map(r => r.proto_design))) + " / 5", "Ø Design"); c.appendChild(d);
+      c.appendChild(el("h3", null, "Aufgaben"));
+      table(c, ["Aufgabe","Gefunden","Selbst gemeldet","Aufgegeben","Ø Zeit","Ø Klicks"], rows);
+      c.appendChild(el("h3", null, "Am nützlichsten")); bars(c, countBy(p, "proto_nuetzlich", true), n);
+      c.appendChild(el("h3", null, "Was war verwirrend oder hat gefehlt?")); quotes(c, p.map(r => r.proto_verwirrend));
+    }
+
+    // 5 Erweiterungen
+    {
+      const FL = {andere_unternehmen:"Andere Unternehmen (5 €)", exklusive_events:"Exklusive Events (4 €)", unbegrenzt:"Unbegrenzte Matches (3 €)", filter:"Erweiterte Filter (2 €)", wunschperson:"Wunschperson (2 €)", einstiege:"Gesprächseinstiege (1 €)"};
+      const p = MA.filter(r => r.premium_kaufen), n = p.length;
+      const au = pct(p.filter(r => r.premium_andere_unternehmen === "1").length, n), ja = pct(p.filter(r => r.premium_kaufen === "Ja").length, n);
+      const c = card(g, "Erweiterungen kaufen", "Test Card · Julia", "≥ 2/3 wählen „andere Unternehmen“ und ≥ 1/3 würden für 4,99 €/Monat kaufen", verdict(n, 12, au >= 67 && ja >= 33));
+      const m = new Map(); Object.keys(FL).forEach(k => m.set(FL[k], p.filter(r => r["premium_" + k] === "1").length));
+      bars(c, m, n);
+      c.appendChild(el("h3", null, "Würde für 4,99 € kaufen")); bars(c, countBy(p, "premium_kaufen"), n, "mint", ["Ja","Vielleicht","Nein"]);
+    }
+
+    // 6 Lunch
+    {
+      const l = MA.filter(r => r.lunch_kontakt);
+      const c = card(g, "Lunch mit jemand Neuem", "Test Card · Michelle", "Anmeldungen für einen echten vermittelten Lunch", null);
+      stat(c, String(l.length), "Anmeldungen (" + pct(l.length, MA.length) + " % der Mitarbeitenden)");
+      c.appendChild(el("h3", null, "Kontakte"));
+      table(c, ["Vorname","Abteilung","Mail","Formate"], l.map(r => [r.vorname || "–", r.abteilung || "–", r.lunch_kontakt, r.formate || "–"]));
+    }
+
+    // 7 HR
+    {
+      const n = HR.length;
+      const fair = pct(HR.filter(r => r.hr_preis_bewertung === "Angemessen" || r.hr_preis_bewertung === "Günstig").length, n);
+      const tm = HR.filter(r => r.hr_testmonat === "Ja").length;
+      const c = card(g, "Personalverantwortliche", "Test Card · Michelle", "≥ 50 % finden 3–5 €/Monat angemessen und ≥ 3 Unternehmen sagen den Testmonat zu", verdict(n, 5, fair >= 50 && tm >= 3), true);
+      const d = el("div", "duo"); stat(d, f1(avg(HR.map(r => r.hr_relevanz))) + " / 5", "Ø Relevanz Vernetzung"); stat(d, fair + " %", "finden den Preis fair"); c.appendChild(d);
+      const two = el("div", "grid"); c.appendChild(two);
+      const a = el("div"), b = el("div"); two.append(a, b);
+      a.appendChild(el("h3", null, "Zahlungsbereitschaft (vor dem Preis)")); bars(a, countBy(HR, "hr_preis_offen"), n, null, ["unter 1 €","1–3 €","3–5 €","5–8 €","über 8 €","Kann ich nicht sagen"]);
+      a.appendChild(el("h3", null, "Bewertung 3–5 €")); bars(a, countBy(HR, "hr_preis_bewertung"), n, "mint", ["Günstig","Angemessen","Zu teuer"]);
+      a.appendChild(el("h3", null, "Testmonat")); bars(a, countBy(HR, "hr_testmonat"), n, "mint", ["Ja","Vielleicht","Nein"]);
+      b.appendChild(el("h3", null, "Bisherige Maßnahmen")); bars(b, countBy(HR, "hr_bisher", true), n);
+      b.appendChild(el("h3", null, "Wer müsste zustimmen")); bars(b, countBy(HR, "hr_zustimmung", true), n);
+      b.appendChild(el("h3", null, "Unternehmensgröße")); bars(b, countBy(HR, "hr_groesse"), n, null, ["unter 50","50–249","250–999","1.000+"]);
+      c.appendChild(el("h3", null, "Wo hakt es?")); quotes(c, HR.map(r => r.hr_problem));
+      c.appendChild(el("h3", null, "K.-o.-Kriterien")); quotes(c, HR.map(r => r.hr_ko));
+      c.appendChild(el("h3", null, "Kontakte für den Testmonat"));
+      table(c, ["Unternehmen","Mail","Testmonat","Preis"], HR.filter(r => r.hr_kontakt || r.hr_firma).map(r => [r.hr_firma || "–", r.hr_kontakt || "–", r.hr_testmonat || "–", r.hr_preis_bewertung || "–"]));
+    }
+
+    // Rohdaten
+    {
+      const c = card(g, "Alle Antworten", null, null, null, true); c.classList.add("raw");
+      const cols = ROWS.length ? Object.keys(ROWS[0]) : [];
+      table(c, cols, ROWS.slice().reverse().map(r => cols.map(k => r[k] ?? "")));
+    }
+  }
+
+  $("#csv").onclick = () => {
+    if (!ROWS.length) return;
+    const cols = [...new Set(ROWS.flatMap(r => Object.keys(r)))];
+    const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const csv = "﻿" + [cols.map(esc).join(";"), ...ROWS.map(r => cols.map(k => esc(r[k])).join(";"))].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+    a.download = "flurfunk-antworten.csv"; a.click();
+  };
+})();
+</script>
+</body>
+</html>
