@@ -40,7 +40,6 @@ Einmal selbst als Mitarbeiter:in und einmal als HR durchklicken. Im Sheet ersche
 
 | Test Card | Spalten |
 |---|---|
-| Kalender und Datenschutz (Michelle) | `vorher`, `nachher` |
 | Datenfreigabe im Steckbrief (Jennifer) | `sichtbar_*` (sichtbar/privat; leeres Feld = nicht angegeben), `zeit_option`, `zeit_grund`, `zeit_reihenfolge` |
 | Blind-Vergleich Steckbrief-Matching (Julia) | `blind_wahl_ist_matching`, `blind_bewertung_matching`, `blind_bewertung_zufall` |
 | Prototyp-Test | `aufgabe1–4_status` (geschafft = automatisch erkannt, selbst_geschafft, aufgegeben), `_sekunden`, `_klicks`, `_pfad`, `proto_*` |

@@ -189,17 +189,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     const g = el("div", "grid"); out.appendChild(g);
     const YES = ["Ja, auf jeden Fall", "Eher ja"], USE = ["Ja, auf jeden Fall", "Eher ja", "Eher nein", "Nein"];
 
-    // 1 Kalender & Datenschutz
-    {
-      const n = MA.filter(r => r.vorher && r.nachher).length;
-      const v = pct(MA.filter(r => YES.includes(r.vorher)).length, MA.length);
-      const nn = pct(MA.filter(r => YES.includes(r.nachher)).length, MA.length);
-      const c = card(g, "Kalender und Datenschutz", "Test Card · Michelle", "nach der Datenschutz-Übersicht ≥ 70 % Zustimmung und mehr als vorher", verdict(n, 10, nn >= 70 && nn > v));
-      const d = el("div", "duo"); stat(d, v + " %", "Zustimmung vorher"); stat(d, nn + " %", "Zustimmung nachher"); c.appendChild(d);
-      c.appendChild(el("h3", null, "Vorher")); bars(c, countBy(MA, "vorher"), MA.length, null, USE);
-      c.appendChild(el("h3", null, "Nachher")); bars(c, countBy(MA, "nachher"), MA.length, "mint", USE);
-    }
-
     // 2 Datenfreigabe
     {
       const ZL = {sync:"Kalender verbinden", manuell:"Selbst eintragen", nach_match:"Erst nach Match", gar_nicht:"Gar nicht"};

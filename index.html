@@ -129,18 +129,29 @@ textarea{resize:vertical;min-height:80px}
 .protolist li::before{content:counter(t);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;font-weight:700;font-size:13px}
 .protolist li.ok::before{content:"✓";background:var(--mint)}
 .protolist li.skip::before{content:"–";background:#F3D9D2}
-.pt{position:fixed;inset:0;background:#E4E9EF;z-index:30;display:none;flex-direction:column}
-.pt.on{display:flex}
-.ptbar{background:var(--navy);color:#fff;padding:12px 16px calc(12px) ;padding-top:calc(12px + env(safe-area-inset-top))}
-.ptbar .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700}
-.ptbar .task{font-weight:600;font-size:16px;margin:3px 0 10px;line-height:1.35}
-.ptbar .acts{display:flex;gap:8px}
-.ptbar .acts button{flex:1;border:0;border-radius:10px;padding:9px;font-weight:600;font-size:14px}
-.ptbar .done{background:var(--mint);color:var(--navy)}
-.ptbar .giveup{background:var(--navy2);color:#fff}
-#ptHint{flex:0 0 auto;padding:9px 12px}
-.ptstage{flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding-top:8px}
-.ptphone{width:390px;height:844px;border:0;border-radius:30px;background:#fff;box-shadow:0 18px 50px rgba(2,47,64,.18);transform-origin:top center}
+.pt{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;overflow:hidden}
+.pt.on{display:block}
+.ptphone{position:absolute;left:50%;top:50%;width:390px;height:844px;border:0;background:var(--bg);transform-origin:center center}
+.pt.desk .ptphone{border-radius:34px;box-shadow:0 24px 60px rgba(2,47,64,.18),0 0 0 1px rgba(2,47,64,.06)}
+.pt.desk{background:#E4E9EF}
+.ptpill{position:absolute;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:7px 14px 7px 10px;font-size:13px;font-weight:600;display:none;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(2,47,64,.3);white-space:nowrap}
+.ptpill i{font-style:normal;background:var(--mint);color:var(--navy);border-radius:99px;padding:1px 7px;font-size:12px}
+.pt.min .ptpill{display:flex}
+.ptsheet{position:absolute;inset:0;z-index:4;background:rgba(2,47,64,.45);display:flex;align-items:flex-end;justify-content:center}
+.pt.min .ptsheet{display:none}
+.ptcard{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease}
+.pt.desk .ptsheet{align-items:center}
+.pt.desk .ptcard{border-radius:22px}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.ptcard .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700}
+.ptcard .task{font-size:19px;font-weight:700;line-height:1.3;margin:6px 0 10px;letter-spacing:-.2px}
+.ptcard .how{font-size:14px;color:var(--muted);margin-bottom:14px}
+.ptcard .hint{background:var(--blue);color:var(--navy);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+.ptcard .hint.on{display:block}
+.ptcard .main{width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:15px;font-weight:600;font-size:16px;margin-bottom:10px}
+.ptcard .row2{display:flex;gap:8px}
+.ptcard .row2 button{flex:1;background:var(--blue2);color:var(--navy);border:0;border-radius:12px;padding:11px 6px;font-weight:600;font-size:14px}
+.ptcard .row2 .ok{background:var(--mint)}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:var(--mint);color:var(--navy);font-weight:700;padding:16px 24px;border-radius:16px;box-shadow:0 10px 30px rgba(2,47,64,.25);opacity:0;transition:.25s;z-index:40;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
@@ -195,7 +206,7 @@ nav .in{max-width:436px;margin:0 auto}
       <span>Ich bin einverstanden, dass meine Angaben für ein Studienprojekt der Hochschule München gespeichert und ausgewertet werden. Sie werden nicht weitergegeben und spätestens im Februar 2027 gelöscht.</span>
     </label>
     <div class="rolelbl">Wer bist du?</div>
-    <button class="startbtn" data-role="ma">Ich bin Mitarbeiter:in<small>ca. 10 Minuten · inkl. App ausprobieren</small><span>→</span></button>
+    <button class="startbtn" data-role="ma">Ich bin Mitarbeiter:in<small>ca. 8 Minuten · inkl. App ausprobieren</small><span>→</span></button>
     <button class="startbtn alt" data-role="hr">Ich arbeite in HR / Personal<small>ca. 4 Minuten</small><span>→</span></button>
     <div class="err" id="introErr"></div>
   </div>
@@ -209,14 +220,6 @@ nav .in{max-width:436px;margin:0 auto}
   </div>
 
   <!-- ===== MITARBEITENDE ===== -->
-  <section class="step" data-step="vorher">
-    <div class="over">Kurze Frage vorab</div>
-    <h1>Würdest du so eine App nutzen?</h1>
-    <p class="lead">Eine App, die dein Arbeitgeber bereitstellt und die dich mit Kolleg:innen aus anderen Abteilungen zusammenbringt, z. B. für ein gemeinsames Mittagessen.</p>
-    <div class="opts" data-single="vorher"></div>
-    <div class="err" data-err="vorher"></div>
-  </section>
-
   <section class="step" data-step="person">
     <div class="over">Dein Steckbrief</div>
     <h1>Wer bist du?</h1>
@@ -268,7 +271,7 @@ nav .in{max-width:436px;margin:0 auto}
   <section class="step" data-step="proto">
     <div class="over">Jetzt wird's praktisch</div>
     <h1>Probier die App aus</h1>
-    <p class="lead">Wir zeigen dir unseren klickbaren Prototyp. Löse dabei vier kleine Aufgaben. Es gibt kein Richtig oder Falsch: Wenn du nicht weiterkommst, liegt das an uns, nicht an dir.</p>
+    <p class="lead">Gleich öffnet sich unser klickbarer Prototyp im Vollbild. Du bekommst nacheinander vier kleine Aufgaben. Es gibt kein Richtig oder Falsch: Wenn du etwas nicht findest, liegt das an uns, nicht an dir.</p>
     <ol class="protolist" id="protolist"></ol>
     <button class="go" id="protoStart" style="margin-top:8px">Prototyp öffnen</button>
     <div class="err" data-err="proto"></div>
@@ -291,33 +294,12 @@ nav .in{max-width:436px;margin:0 auto}
     <div class="err" data-err="premium"></div>
   </section>
 
-  <section class="step" data-step="ds">
-    <div class="over">Gut zu wissen</div>
-    <h1>Was dein Arbeitgeber sieht</h1>
-    <div class="ds yes"><h4>Dein Arbeitgeber sieht</h4><ul>
-      <li>dass Flurfunk im Unternehmen genutzt wird</li>
-      <li>anonyme Gesamtzahlen, z. B. Treffen pro Monat, erst ab 5 Personen pro Gruppe</li>
-    </ul></div>
-    <div class="ds no"><h4>Dein Arbeitgeber sieht nicht</h4><ul>
-      <li>wer sich mit wem trifft</li>
-      <li>deinen Steckbrief</li>
-      <li>deine Kalendereinträge oder was in Terminen steht</li>
-      <li>deine Nachrichten und dein Feedback zu Treffen</li>
-    </ul></div>
-    <div class="info">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-      <div>Aus deinem Kalender liest Flurfunk nur „frei“ oder „belegt“, nie den Inhalt eines Termins.</div>
-    </div>
-  </section>
-
-  <section class="step" data-step="nachher">
-    <div class="over">Letzte Frage</div>
-    <h1>Und jetzt: Würdest du Flurfunk nutzen?</h1>
-    <div class="opts" data-single="nachher"></div>
-    <div class="err" data-err="nachher"></div>
-    <h3>Lust auf einen echten Lunch? <small>optional</small></h3>
-    <p class="lead" style="margin:0 0 10px;font-size:14px">Wir vermitteln dir eine Person oder Gruppe aus einer anderen Abteilung und melden uns per Mail.</p>
+  <section class="step" data-step="lunch">
+    <div class="over">Fast geschafft</div>
+    <h1>Lust auf einen echten Lunch?</h1>
+    <p class="lead">Wir vermitteln dir eine Person oder kleine Gruppe aus einer anderen Abteilung und melden uns per Mail. Ganz unverbindlich, du kannst jederzeit absagen.</p>
     <input type="email" id="kontakt" placeholder="deine@mail.de" autocomplete="email">
+    <p class="lead" style="margin-top:10px;font-size:14px">Optional. Lass das Feld leer, wenn du nicht teilnehmen möchtest.</p>
   </section>
 
   <!-- ===== HR ===== -->
@@ -352,12 +334,16 @@ nav .in{max-width:436px;margin:0 auto}
 
 <!-- Prototyp-Vollbild -->
 <div class="pt" id="pt">
-  <div class="ptbar">
+  <iframe class="ptphone" id="ptFrame" title="Flurfunk-Prototyp"></iframe>
+  <button class="ptpill" id="ptPill" type="button">📋 <span id="ptPillTxt">Aufgabe 1/4</span> <i>Hilfe</i></button>
+  <div class="ptsheet" id="ptSheet"><div class="ptcard">
     <div class="lbl" id="ptLbl">Aufgabe 1 von 4</div>
     <div class="task" id="ptTask"></div>
-    <div class="acts"><button class="giveup" id="ptHint">💡 Tipp</button><button class="giveup" id="ptGiveup">Komme nicht weiter</button><button class="done" id="ptDone">Geschafft</button></div>
-  </div>
-  <div class="ptstage" id="ptStage"><iframe class="ptphone" id="ptFrame" title="Flurfunk-Prototyp"></iframe></div>
+    <div class="how" id="ptHow">Wenn du es gefunden hast, merken wir das automatisch. Tippe oben auf die Aufgabe, wenn du nicht weiterkommst.</div>
+    <div class="hint" id="ptHintTxt"></div>
+    <button class="main" id="ptGo" type="button">Los geht's</button>
+    <div class="row2"><button id="ptHint" type="button">💡 Tipp</button><button id="ptGiveup" type="button">Überspringen</button><button class="ok" id="ptDone" type="button">Geschafft</button></div>
+  </div></div>
 </div>
 <div class="toast" id="toast">Super, geschafft! ✓</div>
 
@@ -372,10 +358,11 @@ nav .in{max-width:436px;margin:0 auto}
 
   const S = { a:{}, vis:{}, sel:{}, slots:{}, role:null };
   const FLOWS = {
-    ma: ["vorher","person","themen","praef","zeit","blind","proto","protorate","premium","ds","nachher","danke"],
+    ma: ["person","themen","praef","zeit","blind","proto","protorate","premium","lunch","danke"],
     hr: ["hr1","hr2","hr3","danke"]
   };
   let flow = [], cur = 0;
+  const PARTS = { person:"Teil 1/4", themen:"Teil 1/4", praef:"Teil 1/4", zeit:"Teil 1/4", blind:"Teil 2/4", proto:"Teil 3/4", protorate:"Teil 3/4", premium:"Teil 4/4", lunch:"Teil 4/4", hr1:"1/3", hr2:"2/3", hr3:"3/3" };
   const USE = ["Ja, auf jeden Fall","Eher ja","Eher nein","Nein"];
 
   /* ---------- Bausteine ---------- */
@@ -644,36 +631,44 @@ nav .in{max-width:436px;margin:0 auto}
   }
   renderProtoList();
   function fitPhone(){
-    const st = $("#ptStage"), f = $("#ptFrame");
-    const s = Math.min(1, (st.clientWidth - 16) / 390, (st.clientHeight - 12) / 844);
-    f.style.transform = "scale(" + s + ")";
-    f.style.marginBottom = (-844 * (1 - s)) + "px";
+    const w = innerWidth, h = innerHeight, desk = w > 600;
+    $("#pt").classList.toggle("desk", desk);
+    const sc = desk ? Math.min(1, (h - 40) / 844) : Math.min(w / 390, h / 844);
+    $("#ptFrame").style.transform = "translate(-50%,-50%) scale(" + sc + ")";
   }
   window.addEventListener("resize", () => { if ($("#pt").classList.contains("on")) fitPhone(); });
   const free = { on:false };
+  const sheet = open => $("#pt").classList.toggle("min", !open);
   function openProto(){
     free.on = PT.res.length >= TASKS.length;
     if (!free.on) PT.i = PT.res.length;
     $("#pt").classList.add("on"); document.body.style.overflow = "hidden";
-    startTask();
-    requestAnimationFrame(fitPhone);
+    fitPhone(); startTask();
   }
   function startTask(){
+    const ht = $("#ptHintTxt"); ht.classList.remove("on");
     if (free.on){
       $("#ptLbl").textContent = "Freies Ausprobieren";
-      $("#ptTask").textContent = "Klick dich frei durch die App. Wenn du fertig bist, tippe auf „Zurück zur Umfrage“.";
-      $("#ptGiveup").style.display = "none"; $("#ptHint").style.display = "none"; $("#ptDone").textContent = "Zurück zur Umfrage";
+      $("#ptTask").textContent = "Klick dich frei durch die App.";
+      $("#ptHow").textContent = "Wenn du fertig bist, tippe oben auf die Leiste und dann auf „Zurück zur Umfrage“.";
+      $("#ptGo").textContent = "Los geht's";
+      $("#ptHint").style.display = "none"; $("#ptGiveup").style.display = "none"; $("#ptDone").textContent = "Zurück zur Umfrage";
+      $("#ptPillTxt").textContent = "Freies Ausprobieren";
     } else {
       $("#ptLbl").textContent = "Aufgabe " + (PT.i + 1) + " von " + TASKS.length;
       $("#ptTask").textContent = TASKS[PT.i].t;
-      $("#ptGiveup").style.display = ""; $("#ptHint").style.display = TASKS[PT.i].hint ? "" : "none"; $("#ptDone").textContent = "Geschafft";
+      $("#ptHow").textContent = "Wenn du es gefunden hast, merken wir das automatisch. Kommst du nicht weiter, tippe oben auf die Leiste.";
+      $("#ptGo").textContent = "Los geht's";
+      $("#ptHint").style.display = TASKS[PT.i].hint ? "" : "none"; $("#ptGiveup").style.display = ""; $("#ptDone").textContent = "Geschafft";
+      $("#ptPillTxt").textContent = "Aufgabe " + (PT.i + 1) + "/" + TASKS.length;
     }
-    PT.t0 = Date.now(); PT.clicks = -1; PT.path = []; PT.hint = false;
+    PT.started = false; PT.clicks = -1; PT.path = []; PT.hint = false;
     $("#ptFrame").src = "prototyp/screens/Main.html";
+    sheet(true);
   }
   function finishTask(status){
     if (free.on){ closeProto(); return; }
-    PT.res[PT.i] = { status, sek: Math.round((Date.now() - PT.t0) / 1000), klicks: Math.max(0, PT.clicks), pfad: PT.path.join(">"), tipp: PT.hint ? "ja" : "nein" };
+    PT.res[PT.i] = { status, sek: Math.round((Date.now() - (PT.t0 || Date.now())) / 1000), klicks: Math.max(0, PT.clicks), pfad: PT.path.join(">"), tipp: PT.hint ? "ja" : "nein" };
     PT.i++;
     if (PT.i >= TASKS.length) closeProto(); else startTask();
   }
@@ -685,15 +680,17 @@ nav .in{max-width:436px;margin:0 auto}
     try { page = $("#ptFrame").contentWindow.location.pathname.split("/").pop(); } catch(e){ return; }
     if (!page || page === "blank") return;
     PT.path.push(page.replace(".html",""));
-    if (!free.on && page === TASKS[PT.i].target){
+    if (!free.on && PT.started && page === TASKS[PT.i].target){
       const tst = $("#toast"); tst.classList.add("on");
       setTimeout(() => { tst.classList.remove("on"); finishTask("geschafft"); }, 1100);
     }
   });
   $("#protoStart").onclick = openProto;
+  $("#ptGo").onclick = () => { if (!PT.started){ PT.started = true; PT.t0 = Date.now(); } sheet(false); $("#ptGo").textContent = "Weiter suchen"; };
+  $("#ptPill").onclick = () => sheet(true);
   $("#ptDone").onclick = () => finishTask("selbst_geschafft");
   $("#ptGiveup").onclick = () => finishTask("aufgegeben");
-  $("#ptHint").onclick = () => { if (free.on || !TASKS[PT.i].hint) return; PT.hint = true; $("#ptTask").textContent = TASKS[PT.i].t + " 💡 " + TASKS[PT.i].hint; $("#ptHint").style.display = "none"; requestAnimationFrame(fitPhone); };
+  $("#ptHint").onclick = () => { if (free.on || !TASKS[PT.i].hint) return; PT.hint = true; const ht = $("#ptHintTxt"); ht.textContent = "💡 " + TASKS[PT.i].hint; ht.classList.add("on"); $("#ptHint").style.display = "none"; };
 
   (() => {
     const h = $("#protorateBox");
@@ -729,8 +726,6 @@ nav .in{max-width:436px;margin:0 auto}
   renderFeats();
   single($('[data-single="premium_kaufen"]'), "premium_kaufen", ["Ja","Vielleicht","Nein"]);
 
-  single($('[data-single="vorher"]'), "vorher", USE);
-  single($('[data-single="nachher"]'), "nachher", USE);
 
   /* ---------- HR ---------- */
   (() => {
@@ -766,7 +761,7 @@ nav .in{max-width:436px;margin:0 auto}
   function clearErr(){ $$(".err").forEach(e => e.textContent = ""); }
   function valid(){
     const s = flow[cur];
-    const need = { vorher:"vorher", zeit:"zeit", nachher:"nachher" };
+    const need = { zeit:"zeit" };
     if (need[s] && !S.a[need[s]]){ err(s, s === "zeit" ? "Bitte wähle eine Option." : "Bitte wähle eine Antwort."); return false; }
     if (s === "blind" && (!S.a.blind_wahl || !S.a.blind_bewertung_A || !S.a.blind_bewertung_B)){ err("blind", "Bitte wähle eine Gruppe und bewerte beide."); return false; }
     if (s === "proto" && PT.res.length < TASKS.length){ err("proto", "Bitte öffne den Prototyp und geh die Aufgaben durch."); return false; }
@@ -777,10 +772,10 @@ nav .in{max-width:436px;margin:0 auto}
     $$(".step").forEach(e => e.classList.toggle("on", e.dataset.step === flow[cur]));
     const s = flow[cur], n = flow.length - 1;
     $("#segs").innerHTML = flow.slice(0, -1).map((_, i) => "<i" + (i <= cur ? ' class="on"' : "") + "></i>").join("");
-    $("#stepno").textContent = s === "danke" ? "" : (cur + 1) + " / " + n;
+    $("#stepno").textContent = s === "danke" ? "" : (PARTS[s] || "");
     $("#top").style.visibility = s === "danke" ? "hidden" : "visible";
     $("#nav").style.display = s === "danke" ? "none" : "";
-    $("#next").textContent = (s === "nachher" || s === "hr3") ? "Absenden" : s === "ds" ? "Verstanden" : "Weiter";
+    $("#next").textContent = (s === "lunch" || s === "hr3") ? "Absenden" : "Weiter";
     if (s === "blind" && !blindSides) buildGroups();
     if (s === "hr2") requestAnimationFrame(fitDash);
     window.scrollTo({top:0, behavior:"smooth"});
@@ -794,7 +789,7 @@ nav .in{max-width:436px;margin:0 auto}
   $("#next").onclick = async () => {
     if (!valid()) return;
     const s = flow[cur];
-    if (s === "nachher" || s === "hr3"){ $("#next").disabled = true; $("#next").textContent = "Wird gesendet …"; await submit(); }
+    if (s === "lunch" || s === "hr3"){ $("#next").disabled = true; $("#next").textContent = "Wird gesendet …"; await submit(); }
     cur++; clearErr(); show();
   };
 
@@ -806,7 +801,6 @@ nav .in{max-width:436px;margin:0 auto}
       ["hr_bisher","hr_groesse","hr_preis_offen","hr_zustimmung"].forEach(k => d[k] = (S.sel[k] || []).join(", "));
       return d;
     }
-    d.vorher = S.a.vorher; d.nachher = S.a.nachher;
     PERSON.forEach(f => { d[f.id] = S.a[f.id] || ""; d["sichtbar_" + f.id] = S.vis[f.id]; });
     d.satz = S.a.satz || ""; d.sichtbar_satz = S.vis.satz;
     ["gut","lernen","hobbys","wen","gruppe","formate"].forEach(k => { d[k] = (S.sel[k] || []).join(", "); d["sichtbar_" + k] = S.vis[k]; });
