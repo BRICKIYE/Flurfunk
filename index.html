@@ -121,6 +121,8 @@ textarea{resize:vertical;min-height:80px}
 .person .rl{font-size:13px;color:var(--muted)}
 .person .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .person .tags span{font-size:12px;background:var(--blue2);border-radius:7px;padding:3px 8px}
+.person .tags span.same{background:var(--mint);font-weight:600}
+.legend{font-size:13px;color:var(--muted);margin:-4px 0 12px}.legend span{background:var(--mint);color:var(--navy);font-weight:600;border-radius:7px;padding:2px 8px}
 .person q{display:block;font-size:13px;color:var(--muted);margin-top:4px;font-style:italic}
 
 /* Prototyp */
@@ -216,12 +218,14 @@ nav .in{max-width:436px;margin:0 auto}
     <div class="card" id="personCard"><div class="cardhead">🔒 In der App aus deinem Firmenkonto übernommen</div></div>
     <h3>Ein Satz über mich <small>max. 150 Zeichen</small></h3>
     <div id="satzBox"></div>
+    <div class="err" data-err="person"></div>
   </section>
 
   <section class="step" data-step="themen">
-    <div class="over">Wähle jeweils bis zu 3</div>
+    <div class="over">Wähle jeweils 1 bis 3, bei Hobbys mindestens 2</div>
     <h1>Deine Themen</h1>
     <div id="themenBox"></div>
+    <div class="err" data-err="themen"></div>
   </section>
 
   <section class="step" data-step="praef">
@@ -246,6 +250,7 @@ nav .in{max-width:436px;margin:0 auto}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022F40" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>
       <div>Flurfunk stellt aus deinem Steckbrief Lunch-Gruppen zusammen. Hier siehst du zwei Vorschläge mit ausgedachten Kolleg:innen. Such dir die Gruppe aus, mit der du lieber essen gehen würdest.</div>
     </div>
+    <div class="legend"><span>Grün</span> = hast du mit der Person gemeinsam</div>
     <div id="groups"></div>
     <div class="err" data-err="blind"></div>
     <div id="rateBox"></div>
@@ -426,7 +431,7 @@ nav .in{max-width:436px;margin:0 auto}
   const PERSON = [
     {id:"vorname", l:"Vorname", ph:"z. B. Lena", ac:"given-name"},
     {id:"rolle", l:"Rolle", ph:"z. B. Marketing Managerin"},
-    {id:"abteilung", l:"Abteilung", ph:"z. B. Marketing"},
+    {id:"abteilung", l:"Abteilung *", ph:"z. B. Marketing"},
     {id:"standort", l:"Standort", ph:"z. B. München"},
     {id:"branche", l:"Branche", ph:"z. B. Medien"}
   ];
@@ -508,24 +513,28 @@ nav .in{max-width:436px;margin:0 auto}
   }
 
   /* ---------- Blind-Vergleich ---------- */
+  // Ausgedachte Kolleg:innen. h = Hobbys, t = kann gut (passt zu „möchte mehr erfahren“), l = möchte lernen (passt zu „darin bin ich gut“)
   const POOL = [
-    {n:"Jonas", r:"Sales Manager", a:"Vertrieb", h:["Bouldern","Podcasts","Reisen"], t:["Kundengespräche","Verhandeln"], l:["Social Media"], z:"mittags", s:"Neu in München und immer für einen Podcast-Tipp zu haben."},
-    {n:"Sara", r:"Backend-Entwicklerin", a:"IT", h:["Brettspiele","Laufen","Kochen"], t:["Programmieren","Datenanalyse"], l:["Führung"], z:"mittags", s:"Kaffee schwarz, Code sauber."},
-    {n:"Tim", r:"Controller", a:"Finanzen", h:["Laufen","Reisen","Fußball"], t:["Excel","Datenanalyse"], l:["KI-Tools"], z:"abends", s:"Zahlen sind meine Sprache, Laufen mein Ausgleich."},
-    {n:"Mia", r:"Recruiterin", a:"HR", h:["Kochen","Yoga","Podcasts"], t:["Präsentieren","Organisieren"], l:["Datenanalyse"], z:"mittags", s:"Ich kenne gefühlt jede:n im Haus, außer dir."},
-    {n:"Leon", r:"Produktdesigner", a:"Produkt", h:["Fotografie","Bouldern","Brettspiele"], t:["Design","Präsentieren"], l:["Programmieren"], z:"abends", s:"Ich zeichne ständig, auch in Meetings."},
-    {n:"Aylin", r:"Content Managerin", a:"Marketing", h:["Reisen","Kochen","Lesen"], t:["Social Media","Design"], l:["Vertrieb"], z:"mittags", s:"Immer auf der Suche nach dem besten Mittagstisch."},
-    {n:"Felix", r:"IT-Support", a:"IT", h:["Gaming","Fußball","Brettspiele"], t:["Organisieren","Kundengespräche"], l:["Projektmanagement"], z:"abends", s:"Hast du's schon mit Neustarten probiert?"},
-    {n:"Clara", r:"Projektmanagerin", a:"Operations", h:["Laufen","Podcasts","Wandern"], t:["Projektmanagement","Organisieren"], l:["KI-Tools"], z:"morgens", s:"Frühaufsteherin mit Liebe zu To-do-Listen."},
-    {n:"Ben", r:"Einkäufer", a:"Einkauf", h:["Kochen","Fußball","Musik"], t:["Verhandeln","Excel"], l:["Design"], z:"mittags", s:"Ich koche besser, als ich verhandle. Und ich verhandle gut."},
-    {n:"Hannah", r:"Juristin", a:"Recht", h:["Lesen","Yoga","Reisen"], t:["Präsentieren","Verhandeln"], l:["Social Media"], z:"abends", s:"Kleingedrucktes ist mein Ding, Smalltalk lern ich noch."},
-    {n:"David", r:"Data Analyst", a:"Finanzen", h:["Bouldern","Brettspiele","Podcasts"], t:["Datenanalyse","Programmieren"], l:["Präsentieren"], z:"mittags", s:"Ich finde in jeder Tabelle eine Geschichte."},
-    {n:"Lina", r:"Werkstudentin", a:"Marketing", h:["Laufen","Kochen","Fotografie"], t:["Social Media","Präsentieren"], l:["Führung"], z:"mittags", s:"Neu hier und neugierig auf alles."},
-    {n:"Marco", r:"Teamleiter Logistik", a:"Logistik", h:["Wandern","Kochen","Musik"], t:["Führung","Organisieren"], l:["KI-Tools"], z:"morgens", s:"Bei mir kommt alles pünktlich an, auch ich."},
-    {n:"Elif", r:"UX-Researcherin", a:"Produkt", h:["Reisen","Podcasts","Yoga"], t:["Präsentieren","Datenanalyse"], l:["Vertrieb"], z:"abends", s:"Ich frage gern „Warum?“, auch privat."}
+    {n:"Jonas", r:"Sales Manager", a:"Vertrieb", h:["Bouldern","Fotografie","Yoga"], t:["Vertrieb"], l:["Social Media"], z:"mittags", s:"Neu in München und immer für einen Podcast-Tipp zu haben."},
+    {n:"Sara", r:"Backend-Entwicklerin", a:"IT", h:["Brettspiele","Gaming","Musik"], t:["KI-Tools"], l:["Präsentieren"], z:"mittags", s:"Kaffee schwarz, Code sauber."},
+    {n:"Tim", r:"Controller", a:"Finanzen", h:["Laufen","Wandern","Fußball"], t:["Datenanalyse"], l:["Programmieren"], z:"abends", s:"Zahlen sind meine Sprache, Laufen mein Ausgleich."},
+    {n:"Mia", r:"Recruiterin", a:"HR", h:["Kochen","Lesen","Yoga"], t:["Führung"], l:["Social Media"], z:"mittags", s:"Ich kenne gefühlt jede:n im Haus, außer dir."},
+    {n:"Leon", r:"Produktdesigner", a:"Produkt", h:["Bouldern","Fotografie","Musik"], t:["Design"], l:["Programmieren"], z:"abends", s:"Ich zeichne ständig, auch in Meetings."},
+    {n:"Aylin", r:"Content Managerin", a:"Marketing", h:["Reisen","Lesen","Tanzen"], t:["Design"], l:["Excel"], z:"mittags", s:"Immer auf der Suche nach dem besten Mittagstisch."},
+    {n:"Felix", r:"IT-Support", a:"IT", h:["Brettspiele","Gaming","Fußball"], t:["KI-Tools"], l:["Kundengespräche"], z:"abends", s:"Hast du's schon mit Neustarten probiert?"},
+    {n:"Clara", r:"Projektmanagerin", a:"Operations", h:["Laufen","Wandern","Lesen"], t:["Projektmanagement"], l:["Social Media"], z:"morgens", s:"Frühaufsteherin mit Liebe zu To-do-Listen."},
+    {n:"Ben", r:"Einkäufer", a:"Einkauf", h:["Kochen","Fußball","Musik"], t:["Vertrieb"], l:["Organisieren"], z:"mittags", s:"Ich koche besser, als ich verhandle. Und ich verhandle gut."},
+    {n:"Hannah", r:"Juristin", a:"Recht", h:["Reisen","Yoga","Lesen"], t:["Führung"], l:["Präsentieren"], z:"abends", s:"Kleingedrucktes ist mein Ding, Smalltalk lern ich noch."},
+    {n:"David", r:"Data Analyst", a:"Finanzen", h:["Bouldern","Gaming","Wandern"], t:["Datenanalyse"], l:["Präsentieren"], z:"mittags", s:"Ich finde in jeder Tabelle eine Geschichte."},
+    {n:"Lina", r:"Werkstudentin", a:"Marketing", h:["Laufen","Fotografie","Tanzen"], t:["Design"], l:["Organisieren"], z:"mittags", s:"Neu hier und neugierig auf alles."},
+    {n:"Marco", r:"Teamleiter Logistik", a:"Logistik", h:["Kochen","Wandern","Musik"], t:["Projektmanagement"], l:["Programmieren"], z:"morgens", s:"Bei mir kommt alles pünktlich an, auch ich."},
+    {n:"Elif", r:"UX-Researcherin", a:"Produkt", h:["Podcasts","Yoga","Fotografie"], t:["Datenanalyse"], l:["Kundengespräche"], z:"abends", s:"Ich frage gern „Warum?“, auch privat."},
+    {n:"Noah", r:"Kundenberater", a:"Kundenservice", h:["Brettspiele","Fußball","Gaming"], t:["Vertrieb"], l:["Programmieren"], z:"mittags", s:"Ich höre gern zu, auch außerhalb der Hotline."},
+    {n:"Jana", r:"Ingenieurin", a:"Forschung", h:["Bouldern","Tanzen","Wandern"], t:["KI-Tools"], l:["Social Media"], z:"morgens", s:"Ich baue Prototypen, am liebsten mit anderen."}
   ];
   const COLORS = ["#AAFCB8","#D6E9F6","#EAF0F7"];
-  let blindSides = null;
+  let blindSides = null, blindSig = "";
+  const answerSig = () => JSON.stringify([S.a.abteilung, S.sel.hobbys, S.sel.gut, S.sel.lernen, S.a.zeit, S.slots, S.sel.formate]);
   function score(p){
     const hob = S.sel.hobbys || [], gut = S.sel.gut || [], lern = S.sel.lernen || [];
     let s = 0;
@@ -551,6 +560,7 @@ nav .in{max-width:436px;margin:0 auto}
     blindSides = { A: matchedFirst ? matched : random, B: matchedFirst ? random : matched, matchedSide: matchedFirst ? "A" : "B" };
     S.a.blind_gruppe_A = blindSides.A.map(p => p.n).join(", ");
     S.a.blind_gruppe_B = blindSides.B.map(p => p.n).join(", ");
+    blindSig = answerSig(); delete S.a.blind_wahl; delete S.a.blind_bewertung_A; delete S.a.blind_bewertung_B;
     renderGroups();
   }
   const ZTXT = {mittags:"Meist mittags frei", abends:"Meist abends frei", morgens:"Meist morgens frei"};
@@ -567,8 +577,13 @@ nav .in{max-width:436px;margin:0 auto}
         const av = el("div", "av", p.n.slice(0,2).toUpperCase()); av.style.background = COLORS[i % 3];
         const tx = el("div");
         tx.append(el("div", "nm", p.n), el("div", "rl", p.r + " · " + p.a));
-        const tags = el("div", "tags"); [...p.h, ...p.t.slice(0,1)].forEach(t => tags.appendChild(el("span", null, t)));
-        tags.appendChild(el("span", null, "🕒 " + ZTXT[p.z]));
+        const hob = S.sel.hobbys || [], lern = S.sel.lernen || [], gut = S.sel.gut || [];
+        const tags = el("div", "tags");
+        const tag = (txt, same) => { const t = el("span", same ? "same" : null, txt); tags.appendChild(t); };
+        p.h.forEach(x => tag(x, hob.includes(x)));
+        tag("kann " + p.t.join(" & "), p.t.some(x => lern.includes(x)));
+        tag("möchte lernen: " + p.l.join(" & "), p.l.some(x => gut.includes(x)));
+        const tod = userTimeOfDay(); tag("🕒 " + ZTXT[p.z], tod && tod === p.z);
         tx.appendChild(tags); tx.appendChild(el("q", null, p.s));
         row.append(av, tx); g.appendChild(row);
       });
@@ -761,6 +776,8 @@ nav .in{max-width:436px;margin:0 auto}
   function valid(){
     const s = flow[cur];
     const need = { zeit:"zeit" };
+    if (s === "person" && !S.a.abteilung){ err("person", "Bitte trag deine Abteilung ein, damit wir passende Leute aus anderen Abteilungen finden."); return false; }
+    if (s === "themen" && ((S.sel.hobbys || []).length < 2 || !(S.sel.gut || []).length || !(S.sel.lernen || []).length)){ err("themen", "Bitte wähle mindestens 2 Hobbys und je 1 Thema bei „Darin bin ich gut“ und „Darüber möchte ich mehr erfahren“. Daraus stellen wir deine Gruppen zusammen."); return false; }
     if (need[s] && !S.a[need[s]]){ err(s, s === "zeit" ? "Bitte wähle eine Option." : "Bitte wähle eine Antwort."); return false; }
     if (s === "blind" && (!S.a.blind_wahl || !S.a.blind_bewertung_A || !S.a.blind_bewertung_B)){ err("blind", "Bitte wähle eine Gruppe und bewerte beide."); return false; }
     if (s === "proto" && PT.res.length < TASKS.length){ err("proto", "Bitte öffne die App und geh die Aufgaben durch."); return false; }
@@ -774,7 +791,7 @@ nav .in{max-width:436px;margin:0 auto}
     $("#top").style.visibility = s === "danke" ? "hidden" : "visible";
     $("#nav").style.display = s === "danke" ? "none" : "";
     $("#next").textContent = (s === "protorate" || s === "hr3") ? "Absenden" : "Weiter";
-    if (s === "blind" && !blindSides) buildGroups();
+    if (s === "blind" && (!blindSides || blindSig !== answerSig())) buildGroups();
     if (s === "hr2") requestAnimationFrame(fitDash);
     window.scrollTo({top:0, behavior:"smooth"});
   }
