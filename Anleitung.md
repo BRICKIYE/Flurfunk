@@ -1,7 +1,7 @@
 # Flurfunk-Studie online stellen (ca. 15 Minuten)
 
 Die Seite vereint den klickbaren Prototyp und eure Test Cards in einem Durchlauf.
-Mitarbeitende brauchen ca. 10 Minuten, HR-Verantwortliche ca. 4 Minuten.
+Mitarbeitende brauchen ca. 7 Minuten, HR-Verantwortliche ca. 4 Minuten.
 
 ## 1. Speicherort: Google Sheet
 1. Neues Google Sheet anlegen, z. B. „Flurfunk Studie“.
@@ -42,9 +42,7 @@ Einmal selbst als Mitarbeiter:in und einmal als HR durchklicken. Im Sheet ersche
 |---|---|
 | Datenfreigabe im Steckbrief (Jennifer) | `sichtbar_*` (sichtbar/privat; leeres Feld = nicht angegeben), `zeit_option`, `zeit_grund`, `zeit_reihenfolge` |
 | Blind-Vergleich Steckbrief-Matching (Julia) | `blind_wahl_ist_matching`, `blind_bewertung_matching`, `blind_bewertung_zufall` |
-| Prototyp-Test | `aufgabe1–4_status` (geschafft = automatisch erkannt, selbst_geschafft, aufgegeben), `_sekunden`, `_klicks`, `_pfad`, `proto_*` |
-| Erweiterungen kaufen (Julia) | `premium_*` (1 = gewählt), `premium_kaufen` |
-| Lunch mit jemand Neuem (Michelle) | `lunch_kontakt` (wer sich für einen echten Lunch meldet) |
+| Prototyp-Test | `aufgabe1–4_status` (geschafft = Aktion in der App ausgeführt, übersprungen), `_tipp`, `_detail`, `_sekunden`, `_klicks`, `_pfad`, `proto_*` |
 | Interviews mit Personalverantwortlichen (Michelle) | alle `hr_*`-Spalten, `hr_testmonat`, `hr_preis_offen` vs. `hr_preis_bewertung` |
 | Freigabe Betriebsrat/Datenschutz | `hr_zustimmung`, `hr_ko` |
 

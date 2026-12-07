@@ -182,7 +182,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     kpi("Teilnahmen gesamt", ROWS.length, true);
     kpi("Mitarbeitende", MA.length);
     kpi("HR / Personal", HR.length);
-    kpi("Anmeldungen echter Lunch", MA.filter(r => r.lunch_kontakt).length);
     kpi("HR: Testmonat „Ja“", HR.filter(r => r.hr_testmonat === "Ja").length);
     out.appendChild(k);
 
@@ -222,41 +221,21 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
     // 4 Prototyp
     {
-      const TN = ["Lunch zusagen","Zeit-Match finden","Communities finden","Feedback geben"];
+      const TN = ["Lunch mit Jonas zusagen","Treffen per Zeit-Match","Beim Lauftreff mitmachen","Feedback zum Lunch"];
       const p = MA.filter(r => r.aufgabe1_status), n = p.length;
       const rows = TN.map((t, i) => {
         const s = p.map(r => r[`aufgabe${i+1}_status`]);
-        const ok = s.filter(x => x === "geschafft").length, self = s.filter(x => x === "selbst_geschafft").length, give = s.filter(x => x === "aufgegeben").length;
+        const ok = s.filter(x => x === "geschafft").length, give = s.filter(x => x === "übersprungen" || x === "aufgegeben").length;
         const tip = p.filter(r => r[`aufgabe${i+1}_tipp`] === "ja").length;
-        return [t, pct(ok, n) + " %", pct(self, n) + " %", pct(give, n) + " %", pct(tip, n) + " %", f1(avg(p.map(r => r[`aufgabe${i+1}_sekunden`]))) + " s", f1(avg(p.map(r => r[`aufgabe${i+1}_klicks`])))];
+        return [t, pct(ok, n) + " %", pct(give, n) + " %", pct(tip, n) + " %", f1(avg(p.map(r => r[`aufgabe${i+1}_sekunden`]))) + " s", f1(avg(p.map(r => r[`aufgabe${i+1}_klicks`])))];
       });
       const okAll = n ? TN.reduce((s, _, i) => s + p.filter(r => r[`aufgabe${i+1}_status`] === "geschafft").length, 0) / (n * TN.length) * 100 : 0;
       const c = card(g, "Prototyp-Test", "Klickbarer Prototyp · 4 Aufgaben", "Richtwert: ≥ 80 % der Aufgaben werden gelöst, Ø Bedienung ≥ 4 von 5", verdict(n, 8, okAll >= 80 && (avg(p.map(r => r.proto_bedienung)) || 0) >= 4), true);
       const d = el("div", "duo"); stat(d, f1(avg(p.map(r => r.proto_bedienung))) + " / 5", "Ø Bedienung"); stat(d, f1(avg(p.map(r => r.proto_design))) + " / 5", "Ø Design"); c.appendChild(d);
       c.appendChild(el("h3", null, "Aufgaben"));
-      table(c, ["Aufgabe","Gefunden","Selbst gemeldet","Aufgegeben","Tipp genutzt","Ø Zeit","Ø Klicks"], rows);
+      table(c, ["Aufgabe","Geschafft","Übersprungen","Tipp genutzt","Ø Zeit","Ø Klicks"], rows);
       c.appendChild(el("h3", null, "Am nützlichsten")); bars(c, countBy(p, "proto_nuetzlich", true), n);
       c.appendChild(el("h3", null, "Was war verwirrend oder hat gefehlt?")); quotes(c, p.map(r => r.proto_verwirrend));
-    }
-
-    // 5 Erweiterungen
-    {
-      const FL = {andere_unternehmen:"Andere Unternehmen (5 €)", exklusive_events:"Exklusive Events (4 €)", unbegrenzt:"Unbegrenzte Matches (3 €)", filter:"Erweiterte Filter (2 €)", wunschperson:"Wunschperson (2 €)", einstiege:"Gesprächseinstiege (1 €)"};
-      const p = MA.filter(r => r.premium_kaufen), n = p.length;
-      const au = pct(p.filter(r => r.premium_andere_unternehmen === "1").length, n), ja = pct(p.filter(r => r.premium_kaufen === "Ja").length, n);
-      const c = card(g, "Erweiterungen kaufen", "Test Card · Julia", "≥ 2/3 wählen „andere Unternehmen“ und ≥ 1/3 würden für 4,99 €/Monat kaufen", verdict(n, 12, au >= 67 && ja >= 33));
-      const m = new Map(); Object.keys(FL).forEach(k => m.set(FL[k], p.filter(r => r["premium_" + k] === "1").length));
-      bars(c, m, n);
-      c.appendChild(el("h3", null, "Würde für 4,99 € kaufen")); bars(c, countBy(p, "premium_kaufen"), n, "mint", ["Ja","Vielleicht","Nein"]);
-    }
-
-    // 6 Lunch
-    {
-      const l = MA.filter(r => r.lunch_kontakt);
-      const c = card(g, "Lunch mit jemand Neuem", "Test Card · Michelle", "Anmeldungen für einen echten vermittelten Lunch", null);
-      stat(c, String(l.length), "Anmeldungen (" + pct(l.length, MA.length) + " % der Mitarbeitenden)");
-      c.appendChild(el("h3", null, "Kontakte"));
-      table(c, ["Vorname","Abteilung","Mail","Formate"], l.map(r => [r.vorname || "–", r.abteilung || "–", r.lunch_kontakt, r.formate || "–"]));
     }
 
     // 7 HR
